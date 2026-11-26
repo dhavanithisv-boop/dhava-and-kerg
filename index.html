@@ -349,6 +349,54 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
 .game-field.playing .game-hint { display: none; }
 .game-score + .game-score { margin-top: -8px; }
 .game-score .miss-count { color: #d64f88; }
+
+/* ===== Layout fixes: nothing sits on top of anything else ===== */
+/* Game: the hint gets its own row above the nine holes instead of floating over them. */
+.game-field { grid-template-rows: 44px repeat(3, minmax(70px, 1fr)); padding-top: 14px; }
+.game-field .game-hint { position: static; inset: auto; grid-row: 1; grid-column: 1 / -1; align-self: center; justify-self: center;
+  display: grid; place-items: center; height: 44px; padding: 0 8px; max-width: 100%; font: 9px/1.8 var(--pixel); }
+.game-field.counting .game-hint { align-self: center; font-size: clamp(14px, 2.4vw, 22px); }
+.game-field.playing .game-hint { display: grid; visibility: hidden; }
+@media (max-width: 760px) { .game-field { grid-template-rows: 44px repeat(3, minmax(58px, 1fr)); padding-top: 10px; } }
+
+/* Game: a pixel-art fly with two-frame buzzing wings. */
+.mole-hole::after { content: ""; width: clamp(44px, 6.5vw, 64px); aspect-ratio: 1; font-size: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' shape-rendering='crispEdges'%3E%3Cdefs%3E%3Cg id='b'%3E%3Cpath fill='%23252338' d='M4 4h8v4H4zM5 8h6v6H5zM3 10h2v1H3zM11 10h2v1h-2zM4 14h1v2H4zM11 14h1v2h-1z'/%3E%3Cpath fill='%23ff5a7a' d='M5 5h2v2H5zM9 5h2v2H9z'/%3E%3Cpath fill='%23fff' d='M5 5h1v1H5zM9 5h1v1H9z'/%3E%3Cpath fill='%236c6488' d='M6 8h4v5H6z'/%3E%3Cpath fill='%23252338' d='M6 10h4v1H6z'/%3E%3C/g%3E%3C/defs%3E%3Cpath fill='%23252338' d='M0 0h5v5H0zM11 0h5v5h-5z'/%3E%3Cpath fill='%23dff3ff' d='M1 1h3v3H1zM12 1h3v3h-3z'/%3E%3Cuse href='%23b'/%3E%3Cg transform='translate(16 0)'%3E%3Cpath fill='%23252338' d='M0 6h5v4H0zM11 6h5v4h-5z'/%3E%3Cpath fill='%23dff3ff' d='M1 7h3v2H1zM12 7h3v2h-3z'/%3E%3Cuse href='%23b'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 200% 100% no-repeat; image-rendering: pixelated; }
+.mole-hole.fly-up::after { animation: flyBuzz .14s steps(1, end) infinite; }
+.mole-hole.hit::after, .mole-hole.miss::after { background: none; width: auto; aspect-ratio: auto; animation: none; }
+.mole-hole.hit::after { font-size: clamp(24px, 4vw, 38px); }
+@keyframes flyBuzz { 0% { background-position: 0 0; translate: 0 0; } 50% { background-position: 100% 0; translate: 0 -3px; } }
+
+/* Hero: the WOW sticker and the note hang off the window corners instead of covering its title and buttons. */
+.window-card > .sticker-star { top: -30px; left: -30px; width: 60px; height: 60px; font-size: 14px; z-index: 3; }
+.window-bar > span:first-child { padding-left: 30px; }
+.window-card > .floating-note { top: -52px; right: -12px; z-index: 3; }
+@media (max-width: 760px) {
+  .window-card > .sticker-star { top: -22px; left: -12px; width: 50px; height: 50px; font-size: 11px; }
+  .window-bar > span:first-child { padding-left: 34px; }
+  .window-card > .floating-note { display: none; }
+}
+
+/* kerg's corner bubble only shows while he's talking, so it doesn't cover the page. */
+.speech-bubble { transition: opacity .25s, visibility .25s; }
+.speech-bubble:not(.show) { opacity: 0; visibility: hidden; }
+@media (max-width: 760px) { body[data-page="game"] .kerg-guide { display: none; } }
+.window-bar { gap: 8px; }
+.window-bar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.window-controls { flex-shrink: 0; white-space: nowrap; }
+
+/* "Say hi to kerg" pop-up. */
+.kerg-hi { position: fixed; left: 50%; top: 50%; z-index: 80; display: none; flex-direction: column; align-items: center;
+  pointer-events: none; transform: translate(-50%, -50%); }
+.kerg-hi.show { display: flex; }
+.kerg-hi-bubble { position: relative; width: max-content; max-width: min(320px, calc(100vw - 48px)); margin-bottom: 64px; padding: 16px 18px;
+  background: #fff8c9; border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink);
+  font: 11px/1.9 var(--pixel); text-align: center; }
+.kerg-hi-bubble::after { content: ""; position: absolute; left: calc(50% - 10px); bottom: -12px; width: 18px; height: 18px; background: #fff8c9;
+  border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg); }
+.kerg-hi-frog { transform: scale(1.6); margin-bottom: 30px; filter: drop-shadow(4px 5px 0 rgba(37,35,56,.25)); }
+.kerg-hi.show .kerg-hi-frog { animation: hiWave .32s steps(2, end) infinite alternate; }
+@keyframes hiWave { from { transform: scale(1.6) translateY(0) rotate(-3deg); } to { transform: scale(1.6) translateY(-8px) rotate(3deg); } }
 </style>
 </head>
 <body>
@@ -385,8 +433,9 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
         <div class="status-line"><span class="online-dot"></span> CURRENT STATUS: MAKING SOMETHING</div>
       </div>
       <div class="hero-art">
-        <div class="sticker sticker-star">✦<br>WOW!</div>
         <div class="window-card">
+          <div class="sticker sticker-star">✦<br>WOW!</div>
+          <div class="floating-note">best viewed with<br>curiosity ☆</div>
           <div class="window-bar"><span>kerg_friend.exe</span><div class="window-controls">_ □ ×</div></div>
           <div class="pond">
             <span class="pixel-cloud cloud-one"></span><span class="pixel-cloud cloud-two"></span>
@@ -409,7 +458,6 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
           </div>
         </div>
         <div class="sticker sticker-flower">✿</div>
-        <div class="floating-note">best viewed with<br>curiosity ☆</div>
       </div>
     </section>
 
@@ -534,6 +582,10 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
       <span class="guide-label">kerg</span>
     </button>
   </div>
+  <div class="kerg-hi" id="kergHi" role="status" aria-live="polite">
+    <div class="kerg-hi-bubble" id="kergHiText">HIIII!</div>
+    <div class="frog kerg-hi-frog"><span class="frog-eye eye-left"></span><span class="frog-eye eye-right"></span><span class="frog-mouth"></span></div>
+  </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="random-pop" id="randomPop" role="dialog" aria-modal="true" aria-labelledby="randomPopTitle"><p class="eyebrow">POND RANDOMIZER.EXE</p><h3 id="randomPopTitle">A VERY IMPORTANT SURPRISE</h3><p id="randomPopText">kerg is thinking...</p><button type="button" class="random-pop-close" id="randomPopClose">OKAY, RIBBIT.</button></div>
   <div class="note-backdrop" id="noteBackdrop">
@@ -582,8 +634,13 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
+let bubbleTimer;
 function say(message) {
   speechBubble.textContent = message;
+  /* The bubble shows while kerg talks, then tucks itself away so it never sits on top of the page. */
+  speechBubble.classList.add("show");
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => speechBubble.classList.remove("show"), 5000);
   speechBubble.animate(
     [{ transform: "scale(.9)", opacity: .3 }, { transform: "scale(1)", opacity: 1 }],
     { duration: 180, easing: "ease-out" }
@@ -611,9 +668,47 @@ frogButton.addEventListener("click", () => {
   );
 });
 
+/* "Say hi" — kerg hops out of his corner to the middle of the screen, waves hi, then hops back. */
+const kergHi = document.getElementById("kergHi");
+const kergHiText = document.getElementById("kergHiText");
+const hiLines = [
+  "HIIII! i'm kerg ✿ welcome to the pond!",
+  "oh hi!! you said hi to me. nobody ever says hi to me.",
+  "HELLO HUMAN! ribbit means hi, by the way ✿"
+];
+let hiAnimation = null;
 document.getElementById("sayHi").addEventListener("click", () => {
-  say("HIIII. i'm kerg. tiny frog, huge tour-guide energy.");
-  document.getElementById("map").scrollIntoView({ behavior: "smooth" });
+  if (hiAnimation) hiAnimation.cancel();
+  kergHiText.textContent = hiLines[Math.floor(Math.random() * hiLines.length)];
+
+  const home = frogButton.getBoundingClientRect();
+  const dx = home.left + home.width / 2 - window.innerWidth / 2;
+  const dy = home.top + home.height / 2 - window.innerHeight / 2;
+  const corner = `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(.25)`;
+  const midHop = `translate(-50%, -50%) translate(${dx / 2}px, ${dy / 2 - 120}px) scale(.7)`;
+  const center = "translate(-50%, -50%) scale(1)";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const frames = reduceMotion
+    ? [{ opacity: 0, transform: center }, { opacity: 1, transform: center, offset: .1 }, { opacity: 1, transform: center, offset: .9 }, { opacity: 0, transform: center }]
+    : [
+        { transform: corner, opacity: 0 },
+        { transform: midHop, opacity: 1, offset: .08 },
+        { transform: "translate(-50%, -50%) scale(1.08)", offset: .14 },
+        { transform: center, offset: .18 },
+        { transform: center, offset: .8 },
+        { transform: midHop, opacity: 1, offset: .9 },
+        { transform: corner, opacity: 0 }
+      ];
+
+  guide.style.visibility = "hidden";
+  kergHi.classList.add("show");
+  hiAnimation = kergHi.animate(frames, { duration: 3200, easing: "ease-in-out" });
+  hiAnimation.onfinish = () => {
+    kergHi.classList.remove("show");
+    guide.style.visibility = "";
+    hiAnimation = null;
+    say("ok, back to my corner. click me if you need me ✿");
+  };
 });
 
 document.querySelectorAll("[data-portal]").forEach(link => {
