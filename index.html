@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d8f36a">
+  <title>Kerg's little corner of the internet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #252338;
+  --paper: #fffdf7;
+  --pink: #ffb8d0;
+  --blue: #a9dcff;
+  --lime: #d8f36a;
+  --lilac: #d7c5ff;
+  --orange: #ffc28d;
+  --line: 2px solid var(--ink);
+  --pixel: "Press Start 2P", monospace;
+  --body: "Space Grotesk", sans-serif;
+  --mono: "DM Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); overflow-x: hidden; cursor: none; }
+a, button { color: inherit; cursor: none; }
+button, input { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px dashed #6b50cc; outline-offset: 5px; }
+::selection { background: var(--lime); color: var(--ink); }
+.scanlines { position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .09; background: repeating-linear-gradient(to bottom, transparent 0 3px, #3c3653 4px); mix-blend-mode: multiply; }
+.topbar { height: 66px; padding: 0 5vw; display: flex; align-items: center; justify-content: space-between; border-bottom: var(--line); background: var(--paper); position: sticky; top: 0; z-index: 30; }
+.brand { font: 10px var(--pixel); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand-dot, .online-dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; background: #71d67b; border: 1px solid var(--ink); box-shadow: 0 0 0 3px #71d67b33; }
+.top-note, .sound-button { font: 9px var(--mono); letter-spacing: .06em; }
+.sound-button { border: var(--line); background: var(--lime); padding: 9px 11px; box-shadow: 3px 3px 0 var(--ink); }
+.section { padding: 90px 8vw; }
+.hero { min-height: 650px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 5vw; align-items: center; padding-top: 70px; padding-bottom: 80px; background-image: radial-gradient(#d8d1c8 1px, transparent 1px); background-size: 18px 18px; }
+.eyebrow { font: 9px var(--pixel); letter-spacing: .02em; line-height: 1.8; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font: clamp(30px, 5.3vw, 68px)/1.3 var(--pixel); letter-spacing: -.07em; margin: 25px 0; }
+.name-highlight { color: #6b50cc; text-shadow: 4px 4px 0 var(--pink); }
+.blink { color: #ff76a6; animation: blink 1s steps(2, start) infinite; }
+.hero-sub { max-width: 460px; font-size: 19px; line-height: 1.55; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin: 28px 0 30px; }
+.pixel-button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; border: var(--line); padding: 15px 18px; font: 9px var(--pixel); text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.pixel-button:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.primary { background: var(--lime); }
+.secondary { background: white; }
+.status-line { font: 9px var(--mono); display: flex; gap: 10px; align-items: center; }
+.hero-art { min-height: 410px; position: relative; display: grid; place-items: center; }
+.window-card { width: min(100%, 420px); background: white; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--lilac); transform: rotate(2deg); }
+.window-bar { display: flex; justify-content: space-between; background: var(--pink); padding: 10px 12px; border-bottom: 2px solid var(--ink); font: 9px var(--pixel); }
+.window-controls { letter-spacing: 5px; }
+.pond { height: 290px; background: #b8e7ff; position: relative; overflow: hidden; background-image: linear-gradient(#b8e7ff 68%, #8bd8c5 68%); }
+.pixel-cloud { position: absolute; width: 72px; height: 16px; background: white; box-shadow: 12px -12px 0 white, 28px -12px 0 white, 40px 0 0 white; opacity: .9; }
+.cloud-one { top: 50px; left: 38px; transform: scale(.8); }
+.cloud-two { top: 92px; right: 30px; transform: scale(.55); }
+.lily { position: absolute; width: 100px; height: 18px; background: #51b98e; border: 2px solid #287c69; bottom: 38px; border-radius: 50%; }
+.lily:after { content: ""; position: absolute; right: 3px; top: -3px; width: 20px; height: 20px; background: #8bd8c5; border-left: 2px solid #287c69; transform: rotate(35deg); }
+.lily-one { left: 22px; } .lily-two { right: 30px; bottom: 67px; transform: scale(.7); }
+.frog { position: relative; width: 112px; height: 72px; background: #80db67; border: 4px solid #244c3a; image-rendering: pixelated; box-shadow: inset -8px -7px 0 #5ab94f; }
+.frog:before, .frog:after { content: ""; position: absolute; width: 30px; height: 28px; top: -19px; background: #80db67; border: 4px solid #244c3a; border-bottom: 0; }
+.frog:before { left: 8px; } .frog:after { right: 8px; }
+.frog-eye { position: absolute; z-index: 2; width: 8px; height: 8px; background: #252338; top: -8px; }
+.eye-left { left: 20px; } .eye-right { right: 20px; }
+.frog-mouth { position: absolute; width: 34px; height: 8px; border-bottom: 3px solid #244c3a; bottom: 16px; left: 35px; }
+.hero-frog { position: absolute; bottom: 63px; left: calc(50% - 56px); transform: scale(1.25); animation: hop 2.3s ease-in-out infinite; }
+.pond-spark { position: absolute; font-size: 28px; color: white; text-shadow: 2px 2px #6b50cc; }
+.spark-one { top: 33px; right: 80px; } .spark-two { bottom: 100px; left: 60px; }
+.window-caption { padding: 12px; display: flex; justify-content: space-between; font: 8px var(--pixel); }
+.tiny-heart { color: #ff6499; }
+.sticker { position: absolute; z-index: 2; display: grid; place-items: center; border: var(--line); box-shadow: 4px 4px 0 var(--ink); font-family: var(--pixel); }
+.sticker-star { background: var(--lime); width: 68px; height: 68px; top: 8px; left: 3%; font-size: 17px; transform: rotate(-12deg); line-height: 1.8; }
+.sticker-flower { width: 56px; height: 56px; background: var(--pink); right: 2%; bottom: 24px; font-size: 36px; transform: rotate(12deg); }
+.floating-note { position: absolute; right: -1%; top: 55px; background: white; border: 2px dashed var(--ink); padding: 10px; font: 9px/1.7 var(--mono); transform: rotate(6deg); }
+.tour-strip { padding: 75px 8vw; background: var(--lime); border-top: var(--line); border-bottom: var(--line); }
+.tour-heading { text-align: center; max-width: 650px; margin: 0 auto 38px; }
+.tour-heading h2, .section-heading h2, .game-copy h2 { font: clamp(20px, 3vw, 32px)/1.6 var(--pixel); }
+.tour-heading p:last-child { margin-bottom: 0; }
+.portal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 1100px; margin: auto; }
+.portal { min-height: 155px; border: var(--line); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 18px; text-decoration: none; box-shadow: 5px 5px 0 var(--ink); transition: transform .2s; }
+.portal:hover { transform: translateY(-5px) rotate(-1deg); }
+.portal span:not(.portal-icon) { font: 10px var(--pixel); }
+.portal small { font: 10px var(--mono); }
+.portal-icon { font: 32px var(--pixel); }
+.portal-pink { background: var(--pink); } .portal-blue { background: var(--blue); } .portal-lime { background: #fffdf7; } .portal-lilac { background: var(--lilac); } .portal-orange { background: var(--orange); } .portal-white { background: white; }
+.work-section { border-bottom: var(--line); }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 35px; }
+.section-heading h2 { margin: 15px 0 0; }
+.section-heading > p { max-width: 300px; line-height: 1.6; margin: 0 0 6px; }
+.heading-dot { color: #f57aa5; }
+.media-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 18px; }
+.media-card { min-width: 0; }
+.placeholder-image { min-height: 240px; border: var(--line); box-shadow: 5px 5px 0 var(--ink); display: grid; place-items: center; position: relative; overflow: hidden; font: 9px var(--pixel); text-align: center; }
+.placeholder-image span { padding: 10px; background: rgba(255,255,255,.72); border: 1px dashed var(--ink); z-index: 1; }
+.placeholder-image b { position: absolute; font-size: 90px; opacity: .3; }
+.placeholder-sunset { background: linear-gradient(155deg, #ffc28d 0 35%, #ffb8d0 35% 65%, #a9dcff 65%); }
+.placeholder-pink { background: repeating-linear-gradient(45deg, #ffb8d0 0 20px, #ffd6e5 20px 40px); }
+.placeholder-green { background: repeating-linear-gradient(-45deg, #d8f36a 0 18px, #efffae 18px 36px); }
+.card-meta { display: flex; justify-content: space-between; gap: 8px; font: 9px var(--mono); padding: 13px 0; }
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.video-placeholder { min-height: 280px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px; background: #c7e8ff; border: var(--line); box-shadow: 6px 6px 0 var(--ink); font: 10px var(--pixel); }
+.video-placeholder:hover .play-button { transform: scale(1.15) rotate(8deg); }
+.video-alt { background: #f9c4da; }
+.play-button { display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid var(--ink); border-radius: 50%; background: var(--lime); padding-left: 5px; font-size: 20px; transition: transform .2s; }
+.video-placeholder small { font: 9px var(--mono); }
+.stopmotion-board { background: #f3eaff; border: var(--line); padding: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; box-shadow: 6px 6px 0 var(--ink); }
+.frame { aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(35px, 6vw, 70px); border: 2px solid var(--ink); background: white; animation: frameWiggle 2s ease-in-out infinite alternate; }
+.frame-two { background: var(--pink); animation-delay: .2s; transform: rotate(2deg); }
+.frame-three { background: var(--lime); animation-delay: .4s; transform: rotate(-2deg); }
+.frame-four { background: var(--blue); animation-delay: .6s; }
+.board-label { grid-column: 1/-1; font: 9px var(--pixel); display: flex; justify-content: space-between; padding-top: 12px; }
+.design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.design-tile { aspect-ratio: .88; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; border: var(--line); box-shadow: 5px 5px 0 var(--ink); overflow: hidden; }
+.design-tile span, .design-tile small { font: 9px var(--mono); }
+.design-tile strong { font: clamp(18px, 3vw, 32px)/1.35 var(--pixel); }
+.design-tile-a { background: var(--pink); transform: rotate(-1deg); }
+.design-tile-a strong { color: #6b50cc; text-shadow: 3px 3px white; }
+.design-tile-b { background: var(--blue); transform: rotate(1deg); }
+.design-tile-b strong { text-shadow: 3px 3px var(--lime); }
+.design-tile-c { background: var(--lime); }
+.design-tile-c strong { color: #e66d9a; }
+.junk-box { border: var(--line); padding: 14px; background: #f4f1ff; box-shadow: 6px 6px 0 var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.junk-item { display: flex; align-items: center; gap: 14px; padding: 18px; text-align: left; background: white; border: 1px dashed var(--ink); font: 11px var(--mono); transition: background .2s, transform .2s; }
+.junk-item:hover { background: var(--lime); transform: translateX(3px); }
+.junk-item span { font-size: 25px; }
+.writing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.writing-card { background: #fff0f5; border: var(--line); padding: 25px; box-shadow: 6px 6px 0 var(--ink); min-height: 290px; }
+.writing-card-lilac { background: #eee6ff; }
+.file-tag { font: 9px var(--mono); background: white; border: 1px solid var(--ink); padding: 6px 8px; }
+.writing-mark { font: 70px Georgia, serif; color: #e86d9a; margin-top: 15px; height: 55px; }
+.writing-card h3 { font: 12px/1.8 var(--pixel); margin: 18px 0 12px; }
+.writing-card p { line-height: 1.65; max-width: 470px; }
+.text-button { background: transparent; border: 0; border-bottom: 2px solid var(--ink); padding: 6px 0; font: 9px var(--pixel); }
+.game-section { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; background: var(--blue); align-items: center; }
+.game-copy h2 { margin: 20px 0; }
+.game-copy p { line-height: 1.6; }
+.game-score { font: 10px var(--pixel); }
+.game-score strong { color: #6b50cc; font-size: 15px; }
+.game-field { min-height: 330px; position: relative; border: 3px solid var(--ink); background: var(--paper); box-shadow: 7px 7px 0 var(--ink); overflow: hidden; background-image: radial-gradient(#bdb7d3 1px, transparent 1px); background-size: 14px 14px; }
+.game-hint { position: absolute; inset: 0; display: grid; place-items: center; padding: 25px; text-align: center; font: 9px/2 var(--pixel); }
+.star-target { position: absolute; border: 0; background: var(--lime); width: 43px; height: 43px; font-size: 26px; clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 95%,50% 72%,21% 95%,32% 57%,2% 35%,39% 35%); animation: starPulse .6s ease-in-out infinite alternate; }
+.footer { background: var(--ink); color: var(--paper); text-align: center; padding: 50px 20px 30px; }
+.footer-frog { display: grid; place-items: center; margin-bottom: 25px; }
+.mini-frog { transform: scale(.65); transform-origin: center; }
+.footer p { font: 9px/2 var(--pixel); margin: 0 auto 22px; }
+.footer a { color: var(--lime); font: 9px var(--pixel); }
+.footer small { display: block; margin-top: 35px; color: #c4bfd7; font: 8px var(--mono); }
+.kerg-guide { position: fixed; z-index: 40; right: 25px; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.guide-frog-button { pointer-events: auto; border: 0; background: transparent; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; filter: drop-shadow(3px 4px 0 rgba(37,35,56,.25)); }
+.guide-frog { transform: scale(.55); transform-origin: bottom center; margin-bottom: -22px; transition: transform .2s; }
+.guide-frog-button:hover .guide-frog { transform: scale(.62) translateY(-7px); }
+.guide-label { font: 8px var(--pixel); background: var(--lime); border: 2px solid var(--ink); padding: 5px 7px; }
+.speech-bubble { max-width: 205px; padding: 12px; border: 2px solid var(--ink); background: white; box-shadow: 3px 3px 0 var(--ink); font: 9px/1.7 var(--mono); text-align: center; position: relative; }
+.speech-bubble:after { content: ""; position: absolute; bottom: -8px; right: 28px; width: 12px; height: 12px; background: white; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: white; border: 2px solid var(--lime); padding: 13px 17px; font: 10px/1.6 var(--mono); max-width: min(90vw, 420px); text-align: center; transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.custom-cursor { position: fixed; z-index: 100; top: 0; left: 0; width: 22px; height: 22px; pointer-events: none; font-size: 22px; line-height: 1; transform: translate(-50%, -50%); filter: drop-shadow(1px 2px 0 white); }
+.custom-cursor span { display: block; }
+body.cursor-hover .custom-cursor { transform: translate(-50%, -50%) scale(1.5) rotate(-12deg); }
+@keyframes blink { to { visibility: hidden; } }
+@keyframes hop { 0%, 100% { transform: scale(1.25) translateY(0); } 50% { transform: scale(1.25) translateY(-13px); } }
+@keyframes frameWiggle { from { translate: 0 0; } to { translate: 0 -5px; } }
+@keyframes starPulse { from { transform: scale(.92) rotate(-7deg); } to { transform: scale(1.08) rotate(7deg); } }
+@media (max-width: 760px) {
+  body, a, button { cursor: auto; }
+  .custom-cursor { display: none; }
+  .topbar { padding: 0 4vw; height: 58px; }
+  .top-note { display: none; }
+  .section { padding: 65px 6vw; }
+  .hero { grid-template-columns: 1fr; padding-top: 55px; gap: 15px; }
+  .hero-art { min-height: 350px; }
+  .window-card { max-width: 360px; }
+  .pond { height: 240px; }
+  .portal-grid { grid-template-columns: repeat(2, 1fr); }
+  .portal { min-height: 135px; padding: 13px; }
+  .portal span:not(.portal-icon) { font-size: 8px; }
+  .section-heading { display: block; }
+  .section-heading > p { margin-top: 15px; }
+  .media-grid { grid-template-columns: 1fr 1fr; }
+  .media-card:first-child { grid-column: 1/-1; }
+  .placeholder-image { min-height: 180px; }
+  .video-grid, .writing-grid, .game-section { grid-template-columns: 1fr; }
+  .video-placeholder { min-height: 230px; }
+  .design-grid { gap: 10px; }
+  .design-tile { padding: 12px; }
+  .design-tile span, .design-tile small { font-size: 7px; }
+  .design-tile strong { font-size: clamp(13px, 3.2vw, 22px); }
+  .junk-box { grid-template-columns: 1fr; }
+  .stopmotion-board { padding: 13px; gap: 7px; }
+  .board-label { font-size: 7px; }
+  .game-field { min-height: 280px; }
+  .kerg-guide { right: 8px; bottom: 8px; transform: scale(.85); transform-origin: bottom right; }
+  .footer small { line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+
+/* kerg's extra personality — layered onto the existing design */
+.kerg-intro { border-top: 2px dashed var(--ink); padding: 13px 12px 14px; background: #fffdf7; font: 9px/1.8 var(--mono); }
+.kerg-intro strong { color: #d64f88; }
+.kerg-intro-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.kerg-intro-actions button { border:2px solid var(--ink); background:var(--pink); padding:8px 9px; font:8px var(--pixel); line-height:1.6; box-shadow:2px 2px 0 var(--ink); }
+.kerg-intro-actions button:hover { transform:translate(1px,1px); box-shadow:1px 1px 0 var(--ink); }
+.about-human { background:var(--lilac); border-block:var(--line); }
+.about-human-grid { display:grid; grid-template-columns:minmax(180px,.7fr) 1.3fr; gap:22px; }
+.about-human-card { background:var(--paper); border:var(--line); padding:22px; box-shadow:5px 5px 0 var(--ink); }
+.about-human-avatar { min-height:170px; display:grid; place-items:center; background:var(--pink); border:2px dashed var(--ink); font-size:60px; margin-bottom:16px; }
+.about-human-card p { font-size:14px; line-height:1.75; }
+.about-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.about-tags span { background:var(--lime); border:1px solid var(--ink); padding:6px 8px; font:8px var(--pixel); line-height:1.7; }
+.frog-disclaimer { display:block; max-width:650px; margin:18px auto 0; font:9px/1.8 var(--mono); color:#d4cfe4; }
+/* Comic-style kerg dialogue and the whack-a-fly pond game. */
+.window-card { position:relative; }
+.kerg-intro { position:absolute; z-index:12; left:10px; right:10px; bottom:48px; width:auto; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); font-size:10px; line-height:1.75; }
+.kerg-intro::before { content:"kerg SAYS..."; display:block; color:#d64f88; font:8px var(--pixel); margin-bottom:6px; }
+.kerg-intro.popup-open { background:#fff8c9; transform:rotate(-.5deg); animation:comicPop .18s steps(2,end); }
+.kerg-intro.popup-open::after { content:""; position:absolute; right:27px; bottom:-12px; width:16px; height:16px; background:#fff8c9; border-right:2px solid var(--ink); border-bottom:2px solid var(--ink); transform:rotate(45deg); }
+.kerg-intro-actions { gap:6px; }
+.kerg-intro-actions button { font-size:7px; padding:6px 7px; }
+@keyframes comicPop { from { transform:scale(.88) rotate(-1deg); } to { transform:scale(1) rotate(-.5deg); } }
+.game-field { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(70px,1fr)); gap:12px; align-items:center; justify-items:center; padding:24px; }
+.mole-hole { position:relative; width:min(100%,94px); aspect-ratio:1.15; border:0; background:transparent; padding:0; cursor:pointer; overflow:visible; }
+.mole-hole::before { content:""; position:absolute; left:7%; right:7%; bottom:5%; height:48%; border:3px solid var(--ink); border-radius:50%; background:#4a3c58; box-shadow:inset 0 5px 0 rgba(255,255,255,.12), 3px 3px 0 rgba(37,35,56,.25); }
+.mole-hole::after { content:""; position:absolute; left:50%; bottom:17%; transform:translate(-50%,20%) scale(.3); opacity:0; font-size:clamp(24px,4vw,38px); line-height:1; transition:transform .12s steps(2,end), opacity .12s; }
+.mole-hole.fly-up::after { content:"🪰"; opacity:1; transform:translate(-50%,-30%) scale(1); filter:drop-shadow(2px 2px 0 var(--ink)); }
+.mole-hole.fly-up { animation:holeWiggle .18s steps(2,end) infinite alternate; }
+@keyframes holeWiggle { from { transform:translateY(1px); } to { transform:translateY(-2px); } }
+.game-field .game-hint { grid-column:1/-1; grid-row:1/-1; align-self:start; justify-self:center; text-align:center; pointer-events:none; }
+.game-field.playing .game-hint { display:none; }
+@media(max-width:760px) { .kerg-intro { left:6px; right:6px; bottom:42px; padding:10px; font-size:9px; } .game-field { gap:6px; padding:14px; grid-template-rows:repeat(3,minmax(58px,1fr)); } }
+
+/* Custom pixel-frog cursor replaces the old star cursor. */
+.custom-cursor { width:28px; height:30px; font-size:0; filter:drop-shadow(2px 2px 0 rgba(37,35,56,.25)); }
+.custom-cursor svg { width:100%; height:100%; display:block; image-rendering:pixelated; }
+body.cursor-hover .custom-cursor { transform:translate(-50%,-50%) scale(1.22) rotate(-7deg); }
+.custom-cursor.cursor-down { transform:translate(-50%,-50%) scale(.82) rotate(8deg); }
+.kerg-game-target { position:absolute; z-index:2; border:0; background:transparent; padding:0; font-size:30px; line-height:1; animation:hop .45s steps(2,end) infinite; }
+.kerg-game-target:hover { filter:drop-shadow(2px 2px 0 var(--pink)); }
+.game-field .game-hint { z-index:1; }
+@media(max-width:760px) { .about-human-grid { grid-template-columns:1fr; } }
+
+
+/* Added tab navigation and pond pages */
+.topbar { height:auto; min-height:66px; padding:10px 4vw; gap:14px; flex-wrap:wrap; }
+.site-nav { display:flex; align-items:center; justify-content:center; gap:4px; flex:1; flex-wrap:wrap; }
+.site-nav a,.site-nav button { display:block; padding:10px 11px; border:0; background:transparent; color:inherit; font:9px var(--pixel); line-height:1.8; text-decoration:none; white-space:nowrap; cursor:pointer; transition:background .15s,transform .15s; }
+.site-nav a:hover,.site-nav button:hover,.site-nav a:focus-visible,.site-nav button:focus-visible { background:var(--pink); outline:2px solid var(--ink); transform:translateY(-2px); }
+.site-nav #surpriseNav { background:var(--lime); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); }
+.nav-dropdown { position:relative; }
+.nav-dropdown-menu { display:none; position:absolute; top:100%; left:0; min-width:205px; padding:7px; background:var(--paper); border:2px solid var(--ink); box-shadow:5px 5px 0 var(--ink); z-index:100; }
+.nav-dropdown.open .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu { display:grid; }
+.nav-dropdown-menu a { text-align:left; white-space:normal; }
+.about-kerg-section { background:var(--blue); border-top:var(--line); border-bottom:var(--line); }
+.about-kerg-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:28px; align-items:stretch; }
+.kerg-bio-card { background:var(--paper); border:var(--line); box-shadow:7px 7px 0 var(--ink); padding:28px; }
+.kerg-bio-card h3 { font:clamp(15px,2vw,21px)/1.6 var(--pixel); }
+.kerg-bio-art { min-height:190px; display:grid; place-items:center; background:var(--lime); border:var(--line); margin-bottom:22px; }
+.kerg-bio-art .frog { transform:scale(1.35); }
+.pond-contact { background:var(--pink); border-top:var(--line); }
+.contact-panel { max-width:850px; margin:auto; padding:28px; background:var(--paper); border:var(--line); box-shadow:7px 7px 0 var(--ink); }
+.random-pop { position:fixed; z-index:999; left:50%; top:50%; transform:translate(-50%,-50%); width:min(440px,calc(100vw - 36px)); background:var(--paper); border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:26px; display:none; }
+.random-pop.visible { display:block; animation:kerg-pop-in .18s steps(3,end); }
+.random-pop h3 { font:12px/1.8 var(--pixel); }
+.random-pop p { font-size:17px; line-height:1.5; }
+.random-pop-close { border:var(--line); background:var(--lime); padding:10px 14px; font:9px var(--pixel); cursor:pointer; }
+.note-backdrop { position:fixed; inset:0; z-index:1000; background:rgba(37,35,56,.55); display:none; align-items:center; justify-content:center; padding:18px; }
+.note-backdrop.visible { display:flex; }
+.note-pop { position:relative; width:min(520px,100%); max-height:calc(100vh - 36px); overflow:auto; background:var(--paper); border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:26px; animation:note-in .18s steps(3,end); }
+.note-pop h3 { font:12px/1.8 var(--pixel); margin:6px 0 4px; }
+.note-pop > p { font-size:16px; line-height:1.5; margin:0 0 14px; }
+.note-pop label { display:block; font:9px/1.6 var(--pixel); margin:12px 0 6px; }
+.note-pop input, .note-pop textarea { width:100%; box-sizing:border-box; border:var(--line); background:#fff; padding:10px 12px; font:16px var(--body); color:var(--ink); }
+.note-pop textarea { min-height:120px; resize:vertical; }
+.note-pop input:focus, .note-pop textarea:focus { outline:none; box-shadow:4px 4px 0 var(--lime); }
+.note-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.note-actions button { border:var(--line); padding:10px 14px; font:9px var(--pixel); cursor:pointer; background:var(--paper); color:var(--ink); }
+.note-actions button[type="submit"] { background:var(--lime); }
+.note-actions button:disabled { opacity:.6; cursor:wait; }
+.note-close { position:absolute; top:10px; right:12px; border:none; background:none; font:14px var(--pixel); cursor:pointer; color:var(--ink); }
+.note-status { font-size:15px; min-height:1.4em; margin:12px 0 0; }
+.note-hp { position:absolute; left:-9999px; }
+.custom-cursor { z-index: 2000; }
+.note-pop input, .note-pop textarea { cursor: text; }
+@keyframes note-in { from { opacity:0; transform:scale(.94); } to { opacity:1; transform:scale(1); } }
+@keyframes kerg-pop-in { from { opacity:0; transform:translate(-50%,-46%) scale(.94); } to { opacity:1; transform:translate(-50%,-50%) scale(1); } }
+@media(max-width:850px) { .topbar { justify-content:center; } .site-nav { order:3; flex-basis:100%; } .site-nav a,.site-nav button { font-size:7px; padding:8px 7px; } .about-kerg-grid { grid-template-columns:1fr; } }
+@media(max-width:520px) { .site-nav { gap:2px; } .site-nav a,.site-nav button { font-size:6px; padding:7px 5px; } .top-note { display:none; } }
+
+/* ===== kerg UPDATE: paging, smoother cursor, game and dialogue ===== */
+body.paged main > section:not(.is-active) { display: none; }
+body.paged main { min-height: 70vh; }
+.site-nav .is-current { background: var(--lilac); }
+
+.scanlines { mix-blend-mode: normal; opacity: .05; }
+.custom-cursor { left: 0 !important; top: 0 !important; will-change: translate; }
+body[data-page="game"], body[data-page="game"] a, body[data-page="game"] button { cursor: auto; }
+body[data-page="game"] #gameField, body[data-page="game"] #gameField button { cursor: crosshair; }
+body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { display: none; }
+
+.game-field { contain: content; touch-action: manipulation; }
+.mole-hole { touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
+.mole-hole.fly-up { animation: none; }
+.mole-hole::after { content: "🪰"; transition: none; filter: none; will-change: transform; }
+.mole-hole.fly-up::after { filter: none; opacity: 1; transform: translate(-50%, -30%) scale(1); }
+.mole-hole.hit::after { content: "✦"; opacity: 1; color: #6b50cc; text-shadow: 2px 2px 0 var(--pink); transform: translate(-50%, -35%) scale(1.4); }
+
+.hero-art > .kerg-intro {
+  --bubble: #fffdf7;
+  position: absolute; z-index: 12; top: 112px; right: -3%; bottom: auto; left: auto;
+  width: 224px; padding: 14px 14px 12px;
+  border: 3px solid var(--ink); border-radius: 20px 20px 20px 6px;
+  background-color: var(--bubble);
+  background-image: radial-gradient(rgba(37,35,56,.09) 1px, transparent 1.3px); background-size: 6px 6px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(1.5deg); transform-origin: left 60%; animation: none;
+}
+.hero-art > .kerg-intro.popup-open { --bubble: #fff8c9; transform: rotate(1.5deg); }
+.hero-art > .kerg-intro.pop { animation: bubblePop .22s steps(3, end); }
+.hero-art > .kerg-intro::after,
+.hero-art > .kerg-intro.popup-open::after {
+  content: ""; position: absolute; right: auto; bottom: auto; left: -12px; top: 58%;
+  width: 18px; height: 18px; background: var(--bubble);
+  border: 0; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+  transform: rotate(45deg);
+}
+@keyframes bubblePop { from { transform: scale(.85) rotate(-1deg); } to { transform: scale(1) rotate(1.5deg); } }
+@media (min-width: 1281px) { .hero-frog { left: calc(30% - 56px); } }
+@media (max-width: 1280px) {
+  .hero-art > .kerg-intro { position: relative; top: auto; right: auto; width: min(100%, 360px); margin-top: 24px; }
+  .hero-art > .kerg-intro::after,
+  .hero-art > .kerg-intro.popup-open::after { left: 26%; top: -12px; border: 0; border-left: 3px solid var(--ink); border-top: 3px solid var(--ink); }
+}
+
+/* ===== Whack-a-fly polish ===== */
+.mole-hole::after { transition: transform .1s steps(2, end), opacity .1s; }
+.mole-hole.miss::before { animation: holeShake .22s steps(2, end); }
+.mole-hole.miss::after { content: "✖"; opacity: 1; color: #d64f88; font-size: clamp(16px, 2.4vw, 22px);
+  transform: translate(-50%, -10%) scale(1); text-shadow: 2px 2px 0 var(--ink); }
+@keyframes holeShake { 0% { transform: translateX(-3px); } 100% { transform: translateX(3px); } }
+.game-field.counting .game-hint { align-self: center; font-size: clamp(16px, 3.4vw, 30px); letter-spacing: .04em; }
+.game-field .game-hint { z-index: 3; max-width: 90%; }
+.game-field.playing .game-hint { display: none; }
+.game-score + .game-score { margin-top: -8px; }
+.game-score .miss-count { color: #d64f88; }
+</style>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="kerg home"><span class="brand-dot"></span> kerg.EXE</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home">HOME</a>
+      <div class="nav-dropdown" id="aboutDropdown">
+        <button type="button" aria-expanded="false" id="aboutNavToggle">ABOUT ME ▾</button>
+        <div class="nav-dropdown-menu">
+          <a href="#about-kerg">ABOUT kerg THE FROG</a>
+          <a href="#about-human">ABOUT THE HUMAN</a>
+        </div>
+      </div>
+      <a href="#join-pond">JOIN US IN THE POND</a>
+      <button type="button" id="surpriseNav">CLICK FOR A SURPRISE!</button>
+      <a href="#game">FUN TIME WITH kerg</a>
+    </nav>
+    <span class="top-note">A SMALL INTERNET PLANET BY DHAVANITHI ✿</span>
+    <button class="sound-button" id="soundToggle" type="button" aria-pressed="false">♫ SOUND: OFF</button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">✦ YOU HAVE ENTERED MY LITTLE WORLD ✦</p>
+        <h1>HEY, I'M<br><span class="name-highlight">DHAVANITHI</span><span class="blink">_</span></h1>
+        <p class="hero-sub"> So Kerg is the intern here and he will be your tour guide around the site .He likes to collect moments, tell stories and occasionally put them in the wrong folder.</p>
+        <div class="hero-actions">
+          <a class="pixel-button primary" href="#map">TAKE THE TOUR <span>↘</span></a>
+          <button class="pixel-button secondary" id="sayHi">SAY HI TO kerg!</button>
+        </div>
+        <div class="status-line"><span class="online-dot"></span> CURRENT STATUS: MAKING SOMETHING</div>
+      </div>
+      <div class="hero-art">
+        <div class="sticker sticker-star">✦<br>WOW!</div>
+        <div class="window-card">
+          <div class="window-bar"><span>kerg_friend.exe</span><div class="window-controls">_ □ ×</div></div>
+          <div class="pond">
+            <span class="pixel-cloud cloud-one"></span><span class="pixel-cloud cloud-two"></span>
+            <span class="lily lily-one"></span><span class="lily lily-two"></span>
+            <div class="frog hero-frog" aria-label="Pixel frog kerg">
+              <span class="frog-eye eye-left"></span><span class="frog-eye eye-right"></span>
+              <span class="frog-mouth"></span>
+            </div>
+            <span class="pond-spark spark-one">✧</span><span class="pond-spark spark-two">✦</span>
+          </div>
+          <div class="window-caption"><span>KERG IS ONLINE</span><span class="tiny-heart">♥ ♥ ♥</span></div>
+          <div class="kerg-intro" id="kergIntro" aria-live="polite">
+            <strong>kerg:</strong> oh. a visitor. hi, i'm kerg — the unpaid intern. this human my so called friend made me work, so naturally i'm in charge now.
+            <div class="kerg-intro-actions">
+              <button type="button" data-kerg-line="who">WHO ARE YOU?</button>
+              <button type="button" data-kerg-line="human">WHO'S THE HUMAN?</button>
+              <button type="button" data-kerg-line="tour">SHOW ME AROUND</button>
+              <button type="button" data-kerg-line="joke">TELL ME SOMETHING USELESS</button>
+            </div>
+          </div>
+        </div>
+        <div class="sticker sticker-flower">✿</div>
+        <div class="floating-note">best viewed with<br>curiosity ☆</div>
+      </div>
+    </section>
+
+    <section class="tour-strip" id="map">
+      <div class="tour-heading">
+        <p class="eyebrow">YOUR TOUR GUIDE HAS ARRIVED</p>
+        <h2>WHERE TO, HUMAN?</h2>
+        <p>Pick a portal or let kerg hop you around. Nothing here is too serious.</p>
+      </div>
+      <div class="portal-grid">
+        <a class="portal portal-pink" href="#photography" data-portal="photography"><span class="portal-icon">▧</span><span>PHOTO DUMP</span><small>01 / photography</small></a>
+        <a class="portal portal-blue" href="#videography" data-portal="videography"><span class="portal-icon">▶</span><span>MOTION PICTURE</span><small>02 / videography</small></a>
+        <a class="portal portal-lime" href="#stopmotion" data-portal="stopmotion"><span class="portal-icon">◫</span><span>TINY MOVIES</span><small>03 / stop motion</small></a>
+        <a class="portal portal-lilac" href="#design" data-portal="design"><span class="portal-icon">✳</span><span>PIXEL & PAPER</span><small>04 / design</small></a>
+        <a class="portal portal-orange" href="#junk" data-portal="junk"><span class="portal-icon">?!</span><span>THE JUNK DRAWER</span><small>05 / random things</small></a>
+        <a class="portal portal-white" href="#words" data-portal="words"><span class="portal-icon">✎</span><span>WORDS AT 2AM</span><small>06 / blogs & poems</small></a>
+        <a class="portal portal-pink" href="#about-human" data-portal="about-human"><span class="portal-icon">☺</span><span>ABOUT THE HUMAN</span><small>07 / the person behind it</small></a>
+      </div>
+    </section>
+
+    <section class="work-section section" id="photography">
+      <div class="section-heading"><div><p class="eyebrow">01 — LOOK, I WAS THERE</p><h2>PHOTOGRAPHY<span class="heading-dot">.</span></h2></div><p>Little Moments I didn't want to leave behind.</p></div>
+      <div class="media-grid photo-grid">
+        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>01 / PHOTO</span><span>replace-me.jpg</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>02 / PHOTO</span><span>good-light.png</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>03 / PHOTO</span><span>somewhere.jpg</span></div></article>
+        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>04 / PHOTO</span><span>replace-me.jpg</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>05 / PHOTO</span><span>good-light.png</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>06 / PHOTO</span><span>somewhere.jpg</span></div></article>
+        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>07 / PHOTO</span><span>replace-me.jpg</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>08 / PHOTO</span><span>good-light.png</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>09 / PHOTO</span><span>somewhere.jpg</span></div></article>
+        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>10 / PHOTO</span><span>replace-me.jpg</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>11 / PHOTO</span><span>good-light.png</span></div></article>
+        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>12 / PHOTO</span><span>somewhere.jpg</span></div></article>
+      </div>
+    </section>
+
+    <section class="work-section section" id="videography">
+      <div class="section-heading"><div><p class="eyebrow">02 — MOVING PICTURES</p><h2>VIDEOGRAPHY<span class="heading-dot">.</span></h2></div><p>Stories that needed more than one frame.</p></div>
+      <div class="video-grid">
+        <button class="video-placeholder" data-video="A video project goes here. Replace this card with your own embed or video link."><span class="play-button">▶</span><span>VIDEO PROJECT 01</span><small>CLICK TO MEET THE PLACEHOLDER</small></button>
+        <button class="video-placeholder video-alt" data-video="Your second video project will live here."><span class="play-button">▶</span><span>VIDEO PROJECT 02</span><small>COMING SOON-ish</small></button>
+      </div>
+    </section>
+
+    <section class="work-section section" id="stopmotion">
+      <div class="section-heading"><div><p class="eyebrow">03 — FRAME BY FRAME</p><h2>STOP MOTION<span class="heading-dot">.</span></h2></div><p>Small movements. Weirdly large amounts of patience.</p></div>
+      <div class="stopmotion-board">
+        <div class="frame frame-one">✿</div><div class="frame frame-two">✿</div><div class="frame frame-three">✿</div><div class="frame frame-four">✿</div>
+        <div class="board-label">YOUR STOP-MOTION FILM STRIP <span>▰ ▰ ▰ ▰</span></div>
+      </div>
+    </section>
+
+    <section class="work-section section" id="design">
+      <div class="section-heading"><div><p class="eyebrow">04 — MADE ON PURPOSE (MOSTLY)</p><h2>DESIGN STUFF<span class="heading-dot">.</span></h2></div><p>Posters, identities, experiments and pixels.</p></div>
+      <div class="design-grid">
+        <article class="design-tile design-tile-a"><span>YOUR DESIGN</span><strong>BIG<br>IDEAS!</strong><small>poster / 2026</small></article>
+        <article class="design-tile design-tile-b"><span>DESIGN FILE 02</span><strong>LOOK<br>AT THIS</strong><small>branding / visual play</small></article>
+        <article class="design-tile design-tile-c"><span>DESIGN FILE 03</span><strong>MADE<br>WITH ♥</strong><small>layout / experiment</small></article>
+      </div>
+    </section>
+
+    <section class="work-section section" id="junk">
+      <div class="section-heading"><div><p class="eyebrow">05 — NO NICHE, JUST VIBES</p><h2>THE JUNK DRAWER<span class="heading-dot">.</span></h2></div><p>Things that refuse to fit into a category. Relatable.</p></div>
+      <div class="junk-box">
+        <button class="junk-item" data-junk="A tiny idea that might become a big thing."><span>✳</span> unfinished idea.txt</button>
+        <button class="junk-item" data-junk="A collection of oddly specific thoughts."><span>☻</span> brain-noise.doc</button>
+        <button class="junk-item" data-junk="This one is just here because it felt right."><span>♡</span> miscellaneous.zip</button>
+        <button class="junk-item" data-junk="Congratulations, you found a very important nothing."><span>★</span> absolutely-nothing.exe</button>
+      </div>
+    </section>
+
+    <section class="work-section section" id="words">
+      <div class="section-heading"><div><p class="eyebrow">06 — OPEN TABS IN MY BRAIN</p><h2>BLOGS & POEMS<span class="heading-dot">.</span></h2></div><p>For thoughts that wouldn't leave me alone.</p></div>
+      <div class="writing-grid">
+        <article class="writing-card"><span class="file-tag">poem.txt</span><div class="writing-mark">“</div><h3>A PLACEHOLDER FOR A POEM</h3><p>Your words go here. Maybe a little rain, a song, a flower, or something you can't quite explain.</p><button class="text-button" data-junk="Replace this with a poem excerpt, then link the card to the full piece.">OPEN NOTE ↗</button></article>
+        <article class="writing-card writing-card-lilac"><span class="file-tag">blog-entry.txt</span><div class="writing-mark">✎</div><h3>THINGS I KEEP NOTICING</h3><p>A little space for essays, film thoughts, tiny observations and other late-night tabs.</p><button class="text-button" data-junk="Replace this with your blog intro or a link to the full post.">READ MORE ↗</button></article>
+      </div>
+    </section>
+
+
+    <section class="work-section section about-kerg-section" id="about-kerg">
+      <div class="section-heading"><div><p class="eyebrow">THE FROG. THE MYTH. THE UNPAID INTERN.</p><h2>ABOUT KERG<span class="heading-dot">.</span></h2></div><p>Finally, a section about the person who actually runs this place.</p></div>
+      <div class="about-kerg-grid">
+        <article class="kerg-bio-card"><div class="kerg-bio-art"><div class="frog"><span class="frog-eye eye-left"></span><span class="frog-eye eye-right"></span><span class="frog-mouth"></span></div></div><p class="eyebrow">NAME: kerg.EXE</p><h3>SMALL FROG. BIG INTERNET PRESENCE.</h3><p>Hi, I'm kerg! I'm a pixel frog, professional yapper, self-appointed tour guide, and the very underpaid employee keeping this little corner of the internet alive.</p></article>
+        <article class="kerg-bio-card"><p class="eyebrow">A FEW IMPORTANT FACTS</p><p><strong>LIKES:</strong> flies, naps, shiny buttons, and being told he's doing a great job.</p><p><strong>DISLIKES:</strong> unpaid overtime, being mistaken for a fly, and humans saying “just one tiny change.”</p><p><strong>JOB TITLE:</strong> Frog-in-charge, portfolio guide, and Head of Pond Operations.</p><p><strong>BIG DREAM:</strong> a pond of his own, unlimited flies, and a four-day work week.</p><div class="kerg-intro-actions"><a class="pixel-button primary" href="#about-human">WANT TO KNOW ABOUT MY HUMAN? ↗</a><a class="pixel-button secondary" href="#game">PLAY WITH ME ↗</a></div></article>
+      </div>
+    </section>
+
+    <section class="work-section section about-human" id="about-human">
+      <div class="section-heading"><div><p class="eyebrow">07 — THE HUMAN BEHIND THE FROG</p><h2>ABOUT THE HUMAN<span class="heading-dot">.</span></h2></div><p>kerg says this part is legally required.</p></div>
+      <div class="about-human-grid">
+        <article class="about-human-card"><div class="about-human-avatar" aria-label="Replace with your portrait">☺</div><h3>THIS IS DHAVANITHI ✿</h3><p>A Visual Communication student who likes collecting moments, noticing little details, and turning ideas into stories.</p><div class="about-tags"><span>PHOTOGRAPHY</span><span>VIDEO</span><span>DESIGN</span><span>STORYTELLING</span></div></article>
+        <article class="about-human-card"><p class="eyebrow">A NOTE FROM THE HUMAN</p><h3>WHAT I MAKE, AND WHY</h3><p>Somewhere between photography, videography, design, stop motion, and writing, I keep finding new ways to tell stories. This little corner of the internet is where my finished work, experiments, unfinished ideas, and creative detours live.</p><p><strong>kerg'S REVIEW:</strong> “she makes the art. i provide emotional support. by emotional support, i mean i sit here and complain.”</p><div class="kerg-intro-actions"><button type="button" id="askkergAboutHuman">ASK kerg ABOUT ME</button><a class="pixel-button secondary" href="#home">BACK TO kerg ↑</a></div><p id="aboutkergReply" aria-live="polite"></p><small>Edit this section in the HTML to add your portrait, favourite films, interests, or contact links.</small></article>
+      </div>
+    </section>
+
+    <section class="section pond-contact" id="join-pond">
+      <div class="section-heading"><div><p class="eyebrow">FRIENDS OF THE POND WELCOME</p><h2>JOIN US IN THE POND<span class="heading-dot">.</span></h2></div><p>Got a project, a question, or a nice frog fact?</p></div>
+      <div class="contact-panel"><h3>LET'S MAKE SOMETHING COOL.</h3><p>Want to collaborate, talk about a project, or just say hi? Add your preferred email and social links here before publishing.</p><div class="kerg-intro-actions"><a class="pixel-button primary" href="#about-human">MEET THE HUMAN FIRST ↗</a><button class="pixel-button secondary" type="button" id="pondMessageButton">LEAVE A FROG NOTE</button></div><p id="pondContactReply" aria-live="polite"></p></div>
+    </section>
+
+    <section class="game-section section" id="game">
+      <div class="game-copy"><p class="eyebrow">BONUS LEVEL UNLOCKED</p><h2>HELP kerg<br>GET HIS FLIES</h2><p>kerg has hidden his flies in the pond. Catch five flies as they pop out of the nine holes — quick, they duck back down!</p><p class="game-score">FLIES COLLECTED: <strong id="score">0</strong> / 5</p><p class="game-score">MISSED: <strong class="miss-count" id="misses">0</strong></p><button class="pixel-button primary" id="startGame">START GAME ▶</button></div>
+      <div class="game-field" id="gameField" aria-label="Whack-a-fly game with nine holes"><span class="game-hint">WAIT FOR A FLY TO POP UP!</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-frog"><div class="frog mini-frog"><span class="frog-eye eye-left"></span><span class="frog-eye eye-right"></span><span class="frog-mouth"></span></div></div>
+    <p>YOU MADE IT TO THE END. kerg IS PROUD OF YOU.</p>
+    <a href="#home">BACK TO THE TOP ↑</a>
+    <small>© DHAVANITHI · MADE WITH CURIOSITY & A QUESTIONABLE NUMBER OF TABS</small>
+    <span class="frog-disclaimer">No frogs were harmed in the making of this portfolio. kerg was mildly inconvenienced, severely underpaid, and promised unlimited flies.</span>
+  </footer>
+
+  <div class="kerg-guide" id="kergGuide" aria-live="polite">
+    <div class="speech-bubble" id="speechBubble">psst... wanna see something?</div>
+    <button class="guide-frog-button" id="guideFrog" aria-label="Talk to kerg">
+      <span class="frog guide-frog"><span class="frog-eye eye-left"></span><span class="frog-eye eye-right"></span><span class="frog-mouth"></span></span>
+      <span class="guide-label">kerg</span>
+    </button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="random-pop" id="randomPop" role="dialog" aria-modal="true" aria-labelledby="randomPopTitle"><p class="eyebrow">POND RANDOMIZER.EXE</p><h3 id="randomPopTitle">A VERY IMPORTANT SURPRISE</h3><p id="randomPopText">kerg is thinking...</p><button type="button" class="random-pop-close" id="randomPopClose">OKAY, RIBBIT.</button></div>
+  <div class="note-backdrop" id="noteBackdrop">
+    <form class="note-pop" id="frogNoteForm" role="dialog" aria-modal="true" aria-labelledby="noteTitle" novalidate>
+      <button type="button" class="note-close" id="noteClose" aria-label="Close">✕</button>
+      <p class="eyebrow">FROG NOTE.EXE</p>
+      <h3 id="noteTitle">LEAVE KERG A NOTE</h3>
+      <p>Drop your details and whatever's on your mind. It lands straight in my inbox.</p>
+      <label for="noteName">YOUR NAME</label>
+      <input id="noteName" name="name" type="text" autocomplete="name" required>
+      <label for="noteEmail">YOUR EMAIL</label>
+      <input id="noteEmail" name="email" type="email" autocomplete="email" required>
+      <label for="noteAbout">WHAT'S IT ABOUT? (OPTIONAL)</label>
+      <input id="noteAbout" name="about" type="text" placeholder="Collab, project, frog fact...">
+      <label for="noteMessage">YOUR THOUGHTS</label>
+      <textarea id="noteMessage" name="message" required></textarea>
+      <input class="note-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note-status" id="noteStatus" aria-live="polite"></p>
+      <div class="note-actions">
+        <button type="submit" id="noteSend">SEND NOTE ▶</button>
+        <button type="button" id="noteCancel">NEVERMIND</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+const guide = document.getElementById("kergGuide");
+const frogButton = document.getElementById("guideFrog");
+const speechBubble = document.getElementById("speechBubble");
+const toast = document.getElementById("toast");
+const guideLines = [
+  "psst... wanna see something?",
+  "this way! i made you a map. mostly.",
+  "i like this bit. don't tell the others.",
+  "click around! i promise it's not haunted.",
+  "ribbit. that means you're doing great.",
+  "you found a secret corner of the internet ✦"
+];
+let lineIndex = 0;
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+function say(message) {
+  speechBubble.textContent = message;
+  speechBubble.animate(
+    [{ transform: "scale(.9)", opacity: .3 }, { transform: "scale(1)", opacity: 1 }],
+    { duration: 180, easing: "ease-out" }
+  );
+}
+
+function guideTo(target) {
+  const rect = target.getBoundingClientRect();
+  const maxRight = Math.max(12, window.innerWidth - rect.right - 15);
+  guide.style.right = `${Math.min(maxRight, window.innerWidth - rect.right + 8)}px`;
+  guide.style.bottom = `${Math.max(12, window.innerHeight - rect.bottom + 18)}px`;
+  const label = target.querySelector(".eyebrow")?.textContent ||
+                target.querySelector("h2")?.textContent ||
+                target.dataset.portal ||
+                "this bit";
+  say(`we made it to ${label.toLowerCase()}! have a look around ✿`);
+}
+
+frogButton.addEventListener("click", () => {
+  lineIndex = (lineIndex + 1) % guideLines.length;
+  say(guideLines[lineIndex]);
+  frogButton.animate(
+    [{ transform: "translateY(0)" }, { transform: "translateY(-13px)" }, { transform: "translateY(0)" }],
+    { duration: 350, easing: "ease-out" }
+  );
+});
+
+document.getElementById("sayHi").addEventListener("click", () => {
+  say("HIIII. i'm kerg. tiny frog, huge tour-guide energy.");
+  document.getElementById("map").scrollIntoView({ behavior: "smooth" });
+});
+
+document.querySelectorAll("[data-portal]").forEach(link => {
+  link.addEventListener("click", () => {
+    const section = document.querySelector(link.getAttribute("href"));
+    if (section) setTimeout(() => guideTo(section), 350);
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  if (document.body.dataset.page === "game") return;
+  entries.forEach(entry => {
+    if (entry.isIntersecting && entry.intersectionRatio > .3) {
+      const heading = entry.target.querySelector("h2");
+      if (heading) {
+        say(`oh! ${heading.textContent.replace(".", "").toLowerCase()}! let's look.`);
+        guide.style.right = "25px";
+        guide.style.bottom = "18px";
+      }
+    }
+  });
+}, { threshold: [0.35] });
+
+document.querySelectorAll(".work-section, .game-section, .tour-strip").forEach(section => observer.observe(section));
+
+document.querySelectorAll("[data-junk]").forEach(button => {
+  button.addEventListener("click", () => {
+    say(button.dataset.junk);
+    showToast(button.dataset.junk);
+  });
+});
+
+document.querySelectorAll("[data-video]").forEach(button => {
+  button.addEventListener("click", () => {
+    showToast(button.dataset.video);
+    say("video placeholder! swap me for your own clip when you're ready.");
+  });
+});
+
+// A little pixel star cursor for desktop.
+const cursor = document.createElement("div");
+cursor.className = "custom-cursor";
+cursor.setAttribute("aria-hidden", "true");
+cursor.innerHTML = `<svg viewBox="0 0 16 18" aria-hidden="true"><g shape-rendering="crispEdges"><path d="M1 5h2V2h3v2h5V2h3v3h1v8h-3v2H4v-2H1z" fill="#252338"/><path d="M3 6h10v6H3z" fill="#80db67"/><path d="M4 3h2v3H4zM10 3h2v3h-2z" fill="#80db67"/><path d="M5 6h2v2H5zM10 6h2v2h-2z" fill="#252338"/><path d="M6 10h4v1H6z" fill="#252338"/><path d="M5 13h2v2H5zM10 13h2v2h-2z" fill="#80db67"/></g></svg>`;
+document.body.appendChild(cursor);
+window.addEventListener("mousemove", event => {
+  cursor.style.left = `${event.clientX}px`;
+  cursor.style.top = `${event.clientY}px`;
+});
+document.querySelectorAll("a, button").forEach(element => {
+  element.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
+  element.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
+});
+
+// The sound button stays optional; no audio starts without a click.
+const soundToggle = document.getElementById("soundToggle");
+soundToggle.addEventListener("click", () => {
+  const on = soundToggle.getAttribute("aria-pressed") !== "true";
+  soundToggle.setAttribute("aria-pressed", String(on));
+  soundToggle.textContent = on ? "♫ SOUND: ON-ish" : "♫ SOUND: OFF";
+  say(on ? "sound toggle is on, but add your own audio track in script.js if you want actual sound." : "quiet mode. very peaceful. very frog.");
+  showToast(on ? "Sound toggle switched on. Add your own audio file to enable music." : "Sound toggle switched off.");
+});
+
+// Keyboard-friendly navigation: escape brings the guide back to its home position.
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    guide.style.right = "25px";
+    guide.style.bottom = "18px";
+    say("back to my little corner. need anything?");
+  }
+});
+
+// Initial greeting, then let it get out of the way.
+setTimeout(() => say("hi! i'm kerg ✿ click me if you need a guide."), 900);
+
+
+// kerg's homepage introduction and About-the-human jokes.
+const kergIntro = document.getElementById("kergIntro");
+const kergIntroLines = {
+  who: "i'm kerg. frog, professional yapper, and the only employee who has never been paid.",
+  human: "that's Dhavanithi. she takes photos, makes videos, designs things, and occasionally remembers i exist.",
+  tour: "excellent. choose any portal below: photos, videos, stop motion, design, words, or the human herself. i'll supervise.",
+  joke: "i was promised unlimited flies. so far i've received one website and a suspicious amount of CSS."
+};
+document.querySelectorAll("[data-kerg-line]").forEach(button => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.kergLine;
+    const actions = kergIntro.querySelector(".kerg-intro-actions");
+    while (kergIntro.firstChild && kergIntro.firstChild !== actions) kergIntro.removeChild(kergIntro.firstChild);
+    kergIntro.classList.add("popup-open");
+    const strong = document.createElement("strong");
+    strong.textContent = "kerg: ";
+    kergIntro.insertBefore(strong, actions);
+    const message = document.createTextNode(kergIntroLines[key] + " ");
+    kergIntro.insertBefore(message, actions);
+    say(kergIntroLines[key]);
+    if (key === "human") {
+      kergIntroLines.human = "that's Dhavanithi — a Visual Communication student who takes photos, makes videos, designs things, and occasionally remembers i exist. (i'm the favourite, obviously.)";
+      message.textContent = kergIntroLines[key] + " ";
+    }
+    if (key === "tour") kergIntroLines.tour = "photos, videos, stop motion, design, words — the whole creative pond is right below. scroll whenever you're ready; i'll stay here and supervise.";
+  });
+});
+document.getElementById("askkergAboutHuman")?.addEventListener("click", () => {
+  const lines = ["the human has the ideas. i have the flies. teamwork.", "Dhavanithi calls it a creative process. i call it staying up past frog bedtime.", "she makes the art. i supervise from a lily pad. very demanding work."];
+  document.getElementById("aboutkergReply").textContent = "kerg: “" + lines[Math.floor(Math.random()*lines.length)] + "”";
+  say("the human is creative. i am choosing to take partial credit.");
+});
+
+  // Added navigation dropdown, random surprise and pond note actions.
+const aboutNavToggle = document.getElementById("aboutNavToggle");
+const aboutDropdown = document.getElementById("aboutDropdown");
+aboutNavToggle?.addEventListener("click", () => {
+  const open = aboutDropdown.classList.toggle("open");
+  aboutNavToggle.setAttribute("aria-expanded", String(open));
+});
+aboutDropdown?.querySelectorAll(".nav-dropdown-menu a").forEach(link => link.addEventListener("click", () => {
+  aboutDropdown.classList.remove("open");
+  aboutNavToggle.setAttribute("aria-expanded", "false");
+}));
+document.addEventListener("click", event => {
+  if (aboutDropdown && !aboutDropdown.contains(event.target)) {
+    aboutDropdown.classList.remove("open");
+    aboutNavToggle?.setAttribute("aria-expanded", "false");
+  }
+});
+const randomPop = document.getElementById("randomPop");
+const randomPopText = document.getElementById("randomPopText");
+const randomBits = [
+  "kerg has 3 brain cells. One is on holiday, one is thinking about flies, and one is buffering.",
+  "Fun frog fact: kerg has officially declared this website 73% pond and 27% human chaos.",
+  "kerg's dream job is professional nap-tester. Unfortunately, he keeps getting promoted.",
+  "A tiny reminder from kerg: your unfinished ideas still count as ideas. Now go drink some water.",
+  "kerg has asked for a raise. Management has responded with a new CSS animation.",
+  "Today's forecast: 80% chance of creative chaos, with scattered flies."
+];
+document.getElementById("surpriseNav")?.addEventListener("click", () => {
+  randomPopText.textContent = randomBits[Math.floor(Math.random() * randomBits.length)];
+  randomPop.classList.add("visible");
+});
+document.getElementById("randomPopClose")?.addEventListener("click", () => randomPop.classList.remove("visible"));
+randomPop?.addEventListener("click", event => { if (event.target === randomPop) randomPop.classList.remove("visible"); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") randomPop?.classList.remove("visible"); });
+/* Frog note popup — submissions are emailed to NOTE_INBOX via FormSubmit (formsubmit.co). */
+const NOTE_INBOX = "dhavanithisv@gmail.com";
+const noteBackdrop = document.getElementById("noteBackdrop");
+const noteForm = document.getElementById("frogNoteForm");
+const noteStatus = document.getElementById("noteStatus");
+const noteSend = document.getElementById("noteSend");
+let noteOpener = null;
+
+function openNote() {
+  noteOpener = document.activeElement;
+  noteStatus.textContent = "";
+  noteBackdrop.classList.add("visible");
+  document.getElementById("noteName").focus();
+}
+function closeNote() {
+  noteBackdrop.classList.remove("visible");
+  noteOpener?.focus();
+}
+document.getElementById("pondMessageButton")?.addEventListener("click", openNote);
+document.getElementById("noteClose").addEventListener("click", closeNote);
+document.getElementById("noteCancel").addEventListener("click", closeNote);
+noteBackdrop.addEventListener("click", e => { if (e.target === noteBackdrop) closeNote(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && noteBackdrop.classList.contains("visible")) closeNote(); });
+
+noteForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!noteForm.checkValidity()) {
+    noteStatus.textContent = "kerg needs your name, a valid email, and a message.";
+    noteForm.querySelector(":invalid")?.focus();
+    return;
+  }
+  const data = Object.fromEntries(new FormData(noteForm));
+  if (data._honey) return; // bot trap
+  noteSend.disabled = true;
+  noteStatus.textContent = "Hopping your note over...";
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${NOTE_INBOX}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: data.name,
+        email: data.email,
+        about: data.about || "(not specified)",
+        message: data.message,
+        _subject: `🐸 New frog note from ${data.name}`,
+        _replyto: data.email,
+        _template: "table",
+        _captcha: "false"
+      })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.success === "false" || out.success === false) throw new Error(out.message || "send failed");
+    noteForm.reset();
+    noteStatus.textContent = "Ribbit! Your note made it to the pond. Thanks!";
+    document.getElementById("pondContactReply").textContent = "kerg says: note received. ribbit!";
+    setTimeout(closeNote, 1800);
+  } catch (err) {
+    const why = location.protocol === "file:"
+      ? "Open this page through a web server (not as a file) for notes to send."
+      : (err.message && err.message !== "send failed" ? err.message : "Please try again in a moment.");
+    noteStatus.textContent = "The lily pad wobbled and the note didn't send. " + why;
+    console.error("Frog note failed:", err);
+  } finally {
+    noteSend.disabled = false;
+  }
+});
+
+</script>
+
+
+<script>
+(() => {
+  /* Separate page-like views using the existing sections and URL hash. */
+  document.body.classList.add('paged');
+
+  const PAGE = {
+    home: 'home', map: 'home', photography: 'home', videography: 'home',
+    stopmotion: 'home', design: 'home', junk: 'home', words: 'home',
+    'about-kerg': 'about-kerg', 'about-human': 'about-human',
+    'join-pond': 'join-pond', game: 'game'
+  };
+  const TITLE = {
+    'about-kerg': 'About kerg',
+    'about-human': 'About the human',
+    'join-pond': 'Join us in the pond',
+    game: 'Fun time with kerg'
+  };
+
+  const baseTitle = document.title;
+  const sections = [...document.querySelectorAll('main > section')];
+  const navLinks = [...document.querySelectorAll('.site-nav a')];
+  const aboutToggle = document.getElementById('aboutNavToggle');
+  let currentPage = null;
+
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'home';
+    const page = PAGE[id] || 'home';
+
+    sections.forEach(section => {
+      section.classList.toggle('is-active', (PAGE[section.id] || 'home') === page);
+    });
+
+    document.body.dataset.page = page;
+    document.title = TITLE[page] ? `${TITLE[page]} · ${baseTitle}` : baseTitle;
+
+    navLinks.forEach(link => {
+      link.classList.toggle('is-current', link.getAttribute('href') === `#${page}`);
+    });
+    aboutToggle?.classList.toggle('is-current', page.startsWith('about'));
+
+    /* Scroll to the selected section even when switching between home subsections. */
+    if (id !== 'home') {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      });
+    } else if (page !== currentPage) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    if (page !== currentPage && page !== 'home') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    currentPage = page;
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  document.querySelector('.footer a')?.addEventListener('click', event => {
+    if (currentPage !== 'home') {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      location.hash = 'home';
+    }
+  });
+
+  /* Move kerg's introduction beside the pond character. */
+  const intro = document.getElementById('kergIntro');
+  const art = document.querySelector('.hero-art');
+  if (intro && art) {
+    art.appendChild(intro);
+    document.querySelectorAll('[data-kerg-line]').forEach(button => {
+      button.addEventListener('click', () => {
+        intro.classList.remove('pop');
+        void intro.offsetWidth;
+        intro.classList.add('pop');
+      });
+    });
+  }
+
+  /* Smooth custom cursor: update once per animation frame. */
+  const cursor = document.querySelector('.custom-cursor');
+  if (cursor) {
+    let x = 0, y = 0, queued = false;
+    window.addEventListener('pointermove', event => {
+      x = event.clientX;
+      y = event.clientY;
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        cursor.style.translate = `${x}px ${y}px`;
+        queued = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ===== Whack-a-fly: kerg's five flies. ===== */
+  const field = document.getElementById('gameField');
+  const button = document.getElementById('startGame');
+  const scoreElement = document.getElementById('score');
+  const missElement = document.getElementById('misses');
+
+  if (field && button && scoreElement) {
+    const TARGET = 5;
+    const COUNTDOWN = ['READY?', '3', '2', '1', 'GO!'];
+
+    const hint = field.querySelector('.game-hint') || document.createElement('span');
+    hint.className = 'game-hint';
+    field.appendChild(hint);
+
+    const holes = Array.from({ length: 9 }, (_, index) => {
+      const hole = document.createElement('button');
+      hole.type = 'button';
+      hole.className = 'mole-hole';
+      hole.setAttribute('aria-label', `Hole ${index + 1}`);
+      field.appendChild(hole);
+      return hole;
+    });
+
+    const catchLines = [
+      'one fly! my tiny pension begins.',
+      'two! the flies are unionising.',
+      'three flies. i am basically a frog millionaire.',
+      "FOUR! one more and i'm taking a very long lunch break.",
+      'FIVE FLIES! i quit. respectfully.'
+    ];
+    const missLines = [
+      'it got away. i blame the economy.',
+      'that one escaped. we do not speak of it.',
+      'empty hole. the flies are mocking us both.'
+    ];
+
+    const talk = message => { if (typeof say === 'function') say(message); };
+    const toastMessage = message => { if (typeof showToast === 'function') showToast(message); };
+
+    let score = 0;
+    let misses = 0;
+    let active = false;
+    let activeHole = -1;
+    let lastHole = -1;
+    let hideTimer = null;
+    let nextTimer = null;
+    let countTimer = null;
+
+    /* Flies stay up a little less and come a little faster with every catch. */
+    const upTime = () => Math.max(540, 980 - score * 80);
+    const gapTime = () => Math.max(170, 460 - score * 55);
+
+    function clearTimers() {
+      clearTimeout(hideTimer);
+      clearTimeout(nextTimer);
+      clearTimeout(countTimer);
+      hideTimer = nextTimer = countTimer = null;
+    }
+
+    function clearHoles() {
+      holes.forEach((hole, index) => {
+        hole.classList.remove('fly-up', 'hit', 'miss');
+        hole.setAttribute('aria-label', `Hole ${index + 1}`);
+      });
+      activeHole = -1;
+    }
+
+    function countMiss() {
+      misses += 1;
+      if (missElement) missElement.textContent = String(misses);
+    }
+
+    function spawn() {
+      if (!active) return;
+
+      let index = Math.floor(Math.random() * holes.length);
+      if (index === lastHole) index = (index + 1 + Math.floor(Math.random() * 8)) % holes.length;
+
+      activeHole = index;
+      lastHole = index;
+      const hole = holes[index];
+      hole.classList.remove('hit', 'miss');
+      hole.classList.add('fly-up');
+      hole.setAttribute('aria-label', 'A fly! Catch it');
+
+      hideTimer = setTimeout(() => {
+        hole.classList.remove('fly-up');
+        hole.setAttribute('aria-label', `Hole ${index + 1}`);
+        activeHole = -1;
+        countMiss();
+        if (misses % 2 === 1) talk(missLines[Math.floor(Math.random() * missLines.length)]);
+        nextTimer = setTimeout(spawn, gapTime());
+      }, upTime());
+    }
+
+    function stop(won) {
+      active = false;
+      clearTimers();
+      clearHoles();
+      field.classList.remove('playing', 'counting');
+      button.textContent = won ? 'PLAY AGAIN ↻' : 'START GAME ▶';
+      hint.textContent = won
+        ? `QUEST COMPLETE! FIVE FLIES, ${misses} MISSED.`
+        : 'PRESS START AND WAIT FOR A FLY!';
+    }
+
+    function catchFly(hole) {
+      if (!active || field.classList.contains('counting')) return;
+
+      /* Swatting an empty hole costs a miss, with a wobble so it reads as one. */
+      if (activeHole === -1 || holes[activeHole] !== hole) {
+        if (hole.classList.contains('miss')) return;
+        hole.classList.add('miss');
+        setTimeout(() => hole.classList.remove('miss'), 240);
+        countMiss();
+        return;
+      }
+
+      clearTimeout(hideTimer);
+      hole.classList.remove('fly-up');
+      hole.classList.add('hit');
+      setTimeout(() => hole.classList.remove('hit'), 200);
+      hole.setAttribute('aria-label', `Hole ${holes.indexOf(hole) + 1}`);
+      activeHole = -1;
+
+      score += 1;
+      scoreElement.textContent = String(score);
+      talk(catchLines[Math.min(score - 1, catchLines.length - 1)]);
+
+      if (score >= TARGET) {
+        stop(true);
+        toastMessage('QUEST COMPLETE! FIVE FLIES FOR kerg 🪰');
+        talk('five flies secured. i shall now disappear into the swamp with my wealth.');
+        return;
+      }
+
+      nextTimer = setTimeout(spawn, gapTime());
+    }
+
+    function start() {
+      clearTimers();
+      clearHoles();
+      score = 0;
+      misses = 0;
+      lastHole = -1;
+      scoreElement.textContent = '0';
+      if (missElement) missElement.textContent = '0';
+      active = true;
+      button.textContent = 'RESTART ↻';
+      field.classList.add('counting');
+      field.classList.remove('playing');
+      talk('the flies pop out of the holes. hit them before they duck back down!');
+
+      let step = 0;
+      hint.textContent = COUNTDOWN[step];
+      (function tick() {
+        step += 1;
+        if (step < COUNTDOWN.length) {
+          hint.textContent = COUNTDOWN[step];
+          countTimer = setTimeout(tick, 420);
+          return;
+        }
+        field.classList.remove('counting');
+        field.classList.add('playing');
+        spawn();
+      })();
+    }
+
+    /* pointerdown keeps taps feeling instant; the click pass is for keyboards. */
+    field.addEventListener('pointerdown', event => {
+      const hole = event.target.closest('.mole-hole');
+      if (hole) catchFly(hole);
+    });
+
+    field.addEventListener('click', event => {
+      const hole = event.target.closest('.mole-hole');
+      if (event.detail === 0 && hole) catchFly(hole);
+    });
+
+    field.addEventListener('contextmenu', event => event.preventDefault());
+
+    button.addEventListener('click', start);
+
+    /* Never leave timers running on a page nobody is looking at. */
+    window.addEventListener('hashchange', () => {
+      if (active && location.hash !== '#game') stop(false);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && active) stop(false);
+    });
+
+    hint.textContent = 'PRESS START AND WAIT FOR A FLY!';
+  }
+})();
+</script>
+
+</body>
+</html>
