@@ -397,6 +397,51 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
 .kerg-hi-frog { transform: scale(1.6); margin-bottom: 30px; filter: drop-shadow(4px 5px 0 rgba(37,35,56,.25)); }
 .kerg-hi.show .kerg-hi-frog { animation: hiWave .32s steps(2, end) infinite alternate; }
 @keyframes hiWave { from { transform: scale(1.6) translateY(0) rotate(-3deg); } to { transform: scale(1.6) translateY(-8px) rotate(3deg); } }
+
+/* ===== Real photos: masonry gallery, concert series and lightbox ===== */
+.photo-grid { columns: 3 240px; column-gap: 20px; }
+.photo-card { break-inside: avoid; margin: 0 0 22px; }
+.photo-open { display: block; width: 100%; padding: 0; border: var(--line); background: var(--ink); box-shadow: 5px 5px 0 var(--ink); overflow: hidden; transition: transform .15s, box-shadow .15s; }
+.photo-open:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+.photo-open img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
+.photo-open:hover img { transform: scale(1.035); }
+.photo-card .card-meta { padding: 11px 0 0; }
+.photo-card .card-meta span:last-child { text-align: right; }
+.photo-series { margin-top: 70px; padding: 30px; background: var(--ink); color: var(--paper); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--lilac); }
+.photo-series-intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 30px; margin-bottom: 34px; align-items: start; }
+.photo-series-intro .eyebrow { color: var(--lime); }
+.photo-series-intro h3 { font: clamp(18px, 2.6vw, 28px)/1.5 var(--pixel); margin: 10px 0 0; color: var(--pink); }
+.photo-series-intro p { line-height: 1.7; margin-bottom: 10px; }
+.photo-series-gear { font: 10px var(--mono); color: #c4bfd7; }
+.photo-grid-dark .photo-open { border-color: #4a4560; box-shadow: 5px 5px 0 #000; }
+.photo-grid-dark .card-meta { color: #d8d3ea; }
+.photo-grid-dark .card-meta span:last-child { font-style: italic; }
+.about-human-avatar { padding: 0; overflow: hidden; border-style: solid; }
+.about-human-avatar img { display: block; width: 100%; height: 340px; object-fit: cover; object-position: center 25%; }
+.lightbox { position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 60px 70px; background: rgba(20,18,32,.92); }
+.lightbox[hidden] { display: none; }
+.lightbox-frame { margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; animation: note-in .18s steps(3, end); }
+.lightbox-frame img { display: block; max-width: 100%; max-height: calc(100vh - 150px); width: auto; height: auto; border: 3px solid var(--paper); box-shadow: 8px 8px 0 var(--lilac); background: var(--ink); }
+.lightbox-frame figcaption { display: flex; gap: 20px; justify-content: space-between; width: 100%; margin-top: 16px; color: var(--paper); font: 11px/1.6 var(--mono); }
+.lightbox-btn { position: absolute; border: var(--line); background: var(--lime); color: var(--ink); width: 46px; height: 46px; font: 14px var(--pixel); box-shadow: 3px 3px 0 #000; cursor: pointer; }
+.lightbox-btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #000; }
+.lightbox-close { top: 14px; right: 14px; background: var(--pink); }
+.lightbox-prev { left: 12px; top: calc(50% - 23px); }
+.lightbox-next { right: 12px; top: calc(50% - 23px); }
+body.lightbox-open { overflow: hidden; }
+body.lightbox-open .custom-cursor { display: none; }
+body.lightbox-open, body.lightbox-open button { cursor: auto; }
+@media (max-width: 760px) {
+  .photo-grid { columns: 2 140px; column-gap: 12px; }
+  .photo-card { margin-bottom: 16px; }
+  .photo-card .card-meta { font-size: 8px; flex-direction: column; gap: 2px; }
+  .photo-card .card-meta span:last-child { text-align: left; }
+  .photo-series { padding: 18px 14px; margin-top: 50px; }
+  .photo-series-intro { grid-template-columns: 1fr; gap: 10px; }
+  .lightbox { padding: 60px 10px 80px; }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 16px; }
+  .lightbox-prev { left: calc(50% - 56px); } .lightbox-next { right: calc(50% - 56px); }
+}
 </style>
 </head>
 <body>
@@ -479,20 +524,52 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
     </section>
 
     <section class="work-section section" id="photography">
-      <div class="section-heading"><div><p class="eyebrow">01 — LOOK, I WAS THERE</p><h2>PHOTOGRAPHY<span class="heading-dot">.</span></h2></div><p>Little Moments I didn't want to leave behind.</p></div>
-      <div class="media-grid photo-grid">
-        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>01 / PHOTO</span><span>replace-me.jpg</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>02 / PHOTO</span><span>good-light.png</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>03 / PHOTO</span><span>somewhere.jpg</span></div></article>
-        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>04 / PHOTO</span><span>replace-me.jpg</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>05 / PHOTO</span><span>good-light.png</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>06 / PHOTO</span><span>somewhere.jpg</span></div></article>
-        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>07 / PHOTO</span><span>replace-me.jpg</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>08 / PHOTO</span><span>good-light.png</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>09 / PHOTO</span><span>somewhere.jpg</span></div></article>
-        <article class="media-card tall"><div class="placeholder-image placeholder-sunset"><span>YOUR PHOTO HERE</span><b>✦</b></div><div class="card-meta"><span>10 / PHOTO</span><span>replace-me.jpg</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-pink"><span>DROP A PHOTO</span><b>♡</b></div><div class="card-meta"><span>11 / PHOTO</span><span>good-light.png</span></div></article>
-        <article class="media-card"><div class="placeholder-image placeholder-green"><span>ANOTHER MOMENT</span><b>✿</b></div><div class="card-meta"><span>12 / PHOTO</span><span>somewhere.jpg</span></div></article>
+      <div class="section-heading"><div><p class="eyebrow">01 — LOOK, I WAS THERE</p><h2>PHOTOGRAPHY<span class="heading-dot">.</span></h2></div><p>Little Moments I didn't want to leave behind. Tap any photo to see it bigger.</p></div>
+      <div class="photo-grid">
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="pure joy, hanging on"><img src="photos/kid-laughing.jpg" alt="Pure joy, hanging on" width="993" height="1322" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>01 / PHOTO</span><span>kid-laughing.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="eye of the giant"><img src="photos/elephant-eye.jpg" alt="Eye of the giant" width="1600" height="965" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>02 / PHOTO</span><span>elephant-eye.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="morning at the flower market"><img src="photos/flower-market.jpg" alt="Morning at the flower market" width="1600" height="1076" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>03 / PHOTO</span><span>flower-market.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="the pelican who posed"><img src="photos/pelican.jpg" alt="The pelican who posed" width="1010" height="1322" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>04 / PHOTO</span><span>pelican.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="small girl, big doorway"><img src="photos/girl-doorway.jpg" alt="Small girl, big doorway" width="977" height="604" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>05 / PHOTO</span><span>girl-doorway.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="stone that remembers"><img src="photos/hampi-pillars.jpg" alt="Stone that remembers" width="1600" height="965" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>06 / PHOTO</span><span>hampi-pillars.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="a smile between sales"><img src="photos/street-smile.jpg" alt="A smile between sales" width="1060" height="867" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>07 / PHOTO</span><span>street-smile.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="an ant crossing the moon"><img src="photos/moon-ant.jpg" alt="An ant crossing the moon" width="1600" height="966" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>08 / PHOTO</span><span>moon-ant.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="held close"><img src="photos/father-and-baby.jpg" alt="Held close" width="1034" height="867" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>09 / PHOTO</span><span>father-and-baby.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="a quiet hill at dusk"><img src="photos/sunset-wanderer.jpg" alt="A quiet hill at dusk" width="1600" height="965" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>10 / PHOTO</span><span>sunset-wanderer.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="old arches, still standing"><img src="photos/old-arches.jpg" alt="Old arches, still standing" width="977" height="588" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>11 / PHOTO</span><span>old-arches.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="waiting on the day"><img src="photos/street-shopkeeper.jpg" alt="Waiting on the day" width="1051" height="867" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>12 / PHOTO</span><span>street-shopkeeper.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="branches against the sun"><img src="photos/tree-sunset.jpg" alt="Branches against the sun" width="1054" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>13 / PHOTO</span><span>tree-sunset.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="every thread counted"><img src="photos/market-stall.jpg" alt="Every thread counted" width="1007" height="677" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>14 / PHOTO</span><span>market-stall.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="light on a forgotten wall"><img src="photos/ruin-wall.jpg" alt="Light on a forgotten wall" width="1600" height="966" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>15 / PHOTO</span><span>ruin-wall.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="a pause in the market"><img src="photos/market-rest.jpg" alt="A pause in the market" width="1007" height="604" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>16 / PHOTO</span><span>market-rest.jpg</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="birds on the skyline"><img src="photos/silhouettes.jpg" alt="Birds on the skyline" width="1600" height="468" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>17 / PHOTO</span><span>silhouettes.jpg</span></figcaption></figure>
+      </div>
+
+      <div class="photo-series">
+        <div class="photo-series-intro">
+          <div>
+            <p class="eyebrow">SERIES ✦ SUNIDHI CHAUHAN · RIVIERA 2026 · VIT · 26 FEB 2026</p>
+            <h3>FROM WITHIN THE CROWD</h3>
+          </div>
+          <div>
+            <p>It genuinely felt refreshing — not just witnessing the concert, but becoming a part of it while capturing it at the same time. The energy, the movement, the unpredictability of light and people made every frame feel alive and unplanned in the best way. It pushed me to adapt, to observe more closely, and to trust instinct over control.</p>
+            <p class="photo-series-gear">shot on a canon r50 + 50mm prime ✦</p>
+          </div>
+        </div>
+        <div class="photo-grid photo-grid-dark">
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="From within the crowd"><img src="photos/concert-spotlights.jpg" alt="Sunidhi Chauhan on stage — From within the crowd" width="913" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>01 / LIVE</span><span>From within the crowd</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="After the song, only feeling remains"><img src="photos/concert-after-the-song.jpg" alt="Sunidhi Chauhan on stage — After the song, only feeling remains" width="1600" height="967" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>02 / LIVE</span><span>After the song, only feeling remains</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="Caught in the heart of her sound"><img src="photos/concert-red-light.jpg" alt="Sunidhi Chauhan on stage — Caught in the heart of her sound" width="1600" height="973" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>03 / LIVE</span><span>Caught in the heart of her sound</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="A movement, held in sound"><img src="photos/concert-movement.jpg" alt="Sunidhi Chauhan on stage — A movement, held in sound" width="1139" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>04 / LIVE</span><span>A movement, held in sound</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="the voice. the movement."><img src="photos/concert-the-voice.jpg" alt="Sunidhi Chauhan on stage — the voice. the movement." width="1209" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>05 / LIVE</span><span>the voice. the movement.</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="The high after the sound"><img src="photos/concert-the-high.jpg" alt="Sunidhi Chauhan on stage — The high after the sound" width="949" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>06 / LIVE</span><span>The high after the sound</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="One movement, echoing twice"><img src="photos/concert-blue.jpg" alt="Sunidhi Chauhan on stage — One movement, echoing twice" width="906" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>07 / LIVE</span><span>One movement, echoing twice</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="All of it, in one note"><img src="photos/concert-one-note.jpg" alt="Sunidhi Chauhan on stage — All of it, in one note" width="1600" height="1039" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>08 / LIVE</span><span>All of it, in one note</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="Where the light finds her, the sound follows"><img src="photos/concert-light-finds-her.jpg" alt="Sunidhi Chauhan on stage — Where the light finds her, the sound follows" width="1600" height="907" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>09 / LIVE</span><span>Where the light finds her, the sound follows</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="The movement the crowd becomes part of song"><img src="photos/concert-crowd.jpg" alt="Sunidhi Chauhan on stage — The movement the crowd becomes part of song" width="1600" height="907" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>10 / LIVE</span><span>The movement the crowd becomes part of song</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="Held by a single light, carried by sound"><img src="photos/concert-single-light.jpg" alt="Sunidhi Chauhan on stage — Held by a single light, carried by sound" width="1600" height="973" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>11 / LIVE</span><span>Held by a single light, carried by sound</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="Light, finding its way to her"><img src="photos/concert-light-her-way.jpg" alt="Sunidhi Chauhan on stage — Light, finding its way to her" width="1600" height="972" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>12 / LIVE</span><span>Light, finding its way to her</span></figcaption></figure>
+        </div>
       </div>
     </section>
 
@@ -551,8 +628,8 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
     <section class="work-section section about-human" id="about-human">
       <div class="section-heading"><div><p class="eyebrow">07 — THE HUMAN BEHIND THE FROG</p><h2>ABOUT THE HUMAN<span class="heading-dot">.</span></h2></div><p>kerg says this part is legally required.</p></div>
       <div class="about-human-grid">
-        <article class="about-human-card"><div class="about-human-avatar" aria-label="Replace with your portrait">☺</div><h3>THIS IS DHAVANITHI ✿</h3><p>A Visual Communication student who likes collecting moments, noticing little details, and turning ideas into stories.</p><div class="about-tags"><span>PHOTOGRAPHY</span><span>VIDEO</span><span>DESIGN</span><span>STORYTELLING</span></div></article>
-        <article class="about-human-card"><p class="eyebrow">A NOTE FROM THE HUMAN</p><h3>WHAT I MAKE, AND WHY</h3><p>Somewhere between photography, videography, design, stop motion, and writing, I keep finding new ways to tell stories. This little corner of the internet is where my finished work, experiments, unfinished ideas, and creative detours live.</p><p><strong>kerg'S REVIEW:</strong> “she makes the art. i provide emotional support. by emotional support, i mean i sit here and complain.”</p><div class="kerg-intro-actions"><button type="button" id="askkergAboutHuman">ASK kerg ABOUT ME</button><a class="pixel-button secondary" href="#home">BACK TO kerg ↑</a></div><p id="aboutkergReply" aria-live="polite"></p><small>Edit this section in the HTML to add your portrait, favourite films, interests, or contact links.</small></article>
+        <article class="about-human-card"><div class="about-human-avatar"><img src="photos/about-dhavanithi.jpg" alt="Dhavanithi holding a camera on a gimbal" width="725" height="947" loading="lazy"></div><h3>THIS IS DHAVANITHI ✿</h3><p>A Visual Communication student who likes collecting moments, noticing little details, and turning ideas into stories.</p><div class="about-tags"><span>PHOTOGRAPHY</span><span>VIDEO</span><span>DESIGN</span><span>STORYTELLING</span></div></article>
+        <article class="about-human-card"><p class="eyebrow">A NOTE FROM THE HUMAN</p><h3>WHAT I MAKE, AND WHY</h3><p>Somewhere between photography, videography, design, stop motion, and writing, I keep finding new ways to tell stories. This little corner of the internet is where my finished work, experiments, unfinished ideas, and creative detours live.</p><p><strong>kerg'S REVIEW:</strong> “she makes the art. i provide emotional support. by emotional support, i mean i sit here and complain.”</p><div class="kerg-intro-actions"><button type="button" id="askkergAboutHuman">ASK kerg ABOUT ME</button><a class="pixel-button secondary" href="#home">BACK TO kerg ↑</a></div><p id="aboutkergReply" aria-live="polite"></p><small>Edit this section in the HTML to add favourite films, interests, or contact links.</small></article>
       </div>
     </section>
 
@@ -585,6 +662,15 @@ body[data-page="game"] .custom-cursor, body[data-page="game"] .scanlines { displ
   <div class="kerg-hi" id="kergHi" role="status" aria-live="polite">
     <div class="kerg-hi-bubble" id="kergHiText">HIIII!</div>
     <div class="frog kerg-hi-frog"><span class="frog-eye eye-left"></span><span class="frog-eye eye-right"></span><span class="frog-mouth"></span></div>
+  </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" alt="">
+      <figcaption><span id="lightboxCaption"></span><span id="lightboxCount"></span></figcaption>
+    </figure>
+    <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous photo">◀</button>
+    <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next photo">▶</button>
   </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="random-pop" id="randomPop" role="dialog" aria-modal="true" aria-labelledby="randomPopTitle"><p class="eyebrow">POND RANDOMIZER.EXE</p><h3 id="randomPopTitle">A VERY IMPORTANT SURPRISE</h3><p id="randomPopText">kerg is thinking...</p><button type="button" class="random-pop-close" id="randomPopClose">OKAY, RIBBIT.</button></div>
@@ -1213,6 +1299,60 @@ noteForm.addEventListener("submit", async e => {
 
     hint.textContent = 'PRESS START AND WAIT FOR A FLY!';
   }
+})();
+</script>
+
+<script>
+/* Photo lightbox: tap a photo to see it big; arrows / swipe to move, Esc to close. */
+(() => {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const caption = document.getElementById('lightboxCaption');
+  const count = document.getElementById('lightboxCount');
+  const buttons = [...document.querySelectorAll('.photo-open')];
+  if (!box || !buttons.length) return;
+  const reactions = ['ooh, this one is my favourite.', 'i was there too. emotionally.', 'look at that light. ribbit.', 'the human did good here.'];
+  let index = 0, opener = null, touchX = null;
+
+  function show(i) {
+    index = (i + buttons.length) % buttons.length;
+    const source = buttons[index].querySelector('img');
+    img.src = source.src;
+    img.alt = source.alt;
+    caption.textContent = buttons[index].dataset.caption || '';
+    count.textContent = `${index + 1} / ${buttons.length}`;
+  }
+  function open(i) {
+    opener = document.activeElement;
+    show(i);
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    document.getElementById('lightboxClose').focus();
+    if (Math.random() < .35 && typeof say === 'function') say(reactions[Math.floor(Math.random() * reactions.length)]);
+  }
+  function close() {
+    box.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    opener?.focus();
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => open(i)));
+  document.getElementById('lightboxClose').addEventListener('click', close);
+  document.getElementById('lightboxPrev').addEventListener('click', () => show(index - 1));
+  document.getElementById('lightboxNext').addEventListener('click', () => show(index + 1));
+  box.addEventListener('click', event => { if (event.target === box) close(); });
+  document.addEventListener('keydown', event => {
+    if (box.hidden) return;
+    if (event.key === 'Escape') close();
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
+  });
+  box.addEventListener('touchstart', event => { touchX = event.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', event => {
+    if (touchX === null) return;
+    const dx = event.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
 })();
 </script>
 
