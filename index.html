@@ -539,6 +539,55 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
   .reader-body p { font-size: 16px; }
   .music-player { left: 8px; bottom: 8px; width: calc(100vw - 110px); }
 }
+
+/* ===== Final pass: section jump menus, corner notes, pixel avatar, visitor counter, edited layout ===== */
+.has-more { position: relative; }
+.more-works { position: absolute; top: 30px; right: 8vw; z-index: 2; padding: 7px 10px; background: var(--lime); border: var(--line); box-shadow: 3px 3px 0 var(--ink); font: 8px/1.5 var(--pixel); transform: rotate(2deg); }
+.section-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 46px; padding-top: 22px; border-top: 2px dashed var(--ink); }
+.section-jump a { display: inline-block; padding: 8px 10px; border: var(--line); background: var(--paper); color: var(--ink); font: 8px/1.5 var(--pixel); text-decoration: none; box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.section-jump a:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); background: var(--pink); }
+.section-jump .jump-home { background: var(--lime); }
+.section-jump .jump-label { font: 10px var(--mono); margin: 0 4px 0 6px; }
+.photo-series + .section-jump, .photo-series ~ .section-jump { margin-top: 46px; }
+.about-human-avatar { background: var(--lilac); background-image: radial-gradient(rgba(37,35,56,.12) 1px, transparent 1.3px); background-size: 12px 12px; }
+.about-human-avatar img.pixel-avatar { height: 340px; object-fit: contain; object-position: center bottom; padding: 18px 10px 0; image-rendering: pixelated; animation: avatarBob 1.6s steps(2, end) infinite; }
+@keyframes avatarBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.visitor-counter { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 8px 6px 10px; border: var(--line); background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+.visitor-counter[hidden] { display: none; }
+.visitor-label { font: 8px var(--pixel); }
+.visitor-digits { font: 12px var(--pixel); letter-spacing: .18em; color: var(--lime); background: var(--ink); padding: 6px 4px 6px 8px; }
+.video-wall-edited { grid-auto-flow: dense; }
+.video-wall-edited > .video-card-reel { grid-column: 3; grid-row: 1 / span 2; }
+.insta-card .reel-frame { max-width: none; box-shadow: 5px 5px 0 var(--ink); }
+.insta-card .reel-frame iframe { height: 600px; }
+.insta-card .card-meta a { color: inherit; text-decoration: underline; }
+.photo-card.mobile-full { margin-bottom: 18px; }
+@media (max-width: 900px) {
+  .video-wall-edited > .video-card-reel { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 760px) {
+  .more-works { top: 20px; right: 6vw; font-size: 7px; }
+  .section-jump { gap: 6px; margin-top: 34px; }
+  .section-jump a { font-size: 7px; padding: 7px 8px; }
+  .section-jump .jump-label { flex-basis: 100%; margin: 4px 0 0; order: 1; }
+  .section-jump .jump-label ~ a { order: 2; }
+  .about-human-avatar img.pixel-avatar { height: 300px; }
+}
+@media (max-width: 420px) {
+  .visitor-counter { gap: 6px; }
+  .visitor-label { font-size: 7px; }
+}
+
+/* Final fixes from the full-site check */
+@media (max-width: 1100px) { .window-card > .floating-note { right: 6px; } }
+@media (min-width: 761px) and (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 30px; }
+  .hero-art { justify-items: center; }
+}
+.photo-grid.is-masonry { flex-wrap: wrap; }
+.photo-grid.is-masonry > .mobile-full { flex: 0 0 100%; }
+.music-player:not(.open) { visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; }
+@media (max-width: 420px) { h1 { font-size: clamp(22px, 7.6vw, 30px); } }
 </style>
 </head>
 <body>
@@ -573,6 +622,7 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
           <button class="pixel-button secondary" id="sayHi">SAY HI TO kerg!</button>
         </div>
         <div class="status-line"><span class="online-dot"></span> CURRENT STATUS: MAKING SOMETHING</div>
+        <div class="visitor-counter" id="visitorCounter" title="Visitors to the pond"><span class="visitor-label">POND VISITORS</span><span class="visitor-digits" id="visitorDigits">------</span></div>
       </div>
       <div class="hero-art">
         <div class="window-card">
@@ -669,10 +719,11 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
       </div>
     </section>
 
-    <section class="work-section section" id="videography">
+    <section class="work-section section has-more" id="videography">
+      <span class="more-works">✦ + MANY MORE WORKS DONE ✦</span>
       <div class="section-heading"><div><p class="eyebrow">02 — MOVING PICTURES</p><h2>VIDEOGRAPHY<span class="heading-dot">.</span></h2></div><p>Stories that needed more than one frame. Some i cut together, some i caught on camera.</p></div>
       <h3 class="video-group-title"><span>✂</span> EDITED BY ME</h3>
-      <div class="video-wall">
+      <div class="video-wall video-wall-edited">
         <article class="video-card video-card-wide">
           <button type="button" class="yt-poster" data-yt="p0ociRexsYM" aria-label="Play edited video"><img src="https://i.ytimg.com/vi/p0ociRexsYM/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
           <div class="video-meta"><span class="video-tag tag-edited">✂ EDITED</span><a href="https://youtu.be/p0ociRexsYM" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
@@ -680,6 +731,14 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
         <article class="video-card video-card-reel">
           <div class="reel-frame"><iframe src="https://www.instagram.com/reel/DZR1mQfTKve/embed/" title="Instagram reel" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
           <div class="video-meta"><span class="video-tag tag-edited">✂ EDITED</span><a href="https://www.instagram.com/reel/DZR1mQfTKve/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
+        </article>
+        <article class="video-card video-card-half">
+          <button type="button" class="yt-poster" data-yt="YtOJJl4IqBs" aria-label="Play edited video 3"><img src="https://i.ytimg.com/vi/YtOJJl4IqBs/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-edited">✂ EDITED</span><a href="https://youtu.be/YtOJJl4IqBs" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
+        <article class="video-card video-card-half">
+          <button type="button" class="yt-poster" data-yt="9_kJZlLlMAg" aria-label="Play edited video 4"><img src="https://i.ytimg.com/vi/9_kJZlLlMAg/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-edited">✂ EDITED</span><a href="https://youtu.be/9_kJZlLlMAg" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
         </article>
       </div>
       <h3 class="video-group-title"><span>●</span> SHOT BY ME</h3>
@@ -721,19 +780,19 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
       </div>
     </section>
 
-    <section class="work-section section" id="design">
+    <section class="work-section section has-more" id="design">
+      <span class="more-works">✦ + MANY MORE WORKS DONE ✦</span>
       <div class="section-heading"><div><p class="eyebrow">04 — MADE ON PURPOSE (MOSTLY)</p><h2>DESIGN STUFF<span class="heading-dot">.</span></h2></div><p>Posters, illustrations, certificates and pixels. Tap any piece to see it bigger.</p></div>
       <div class="photo-grid">
-        <figure class="photo-card"><button type="button" class="photo-open" data-caption="head in the clouds — storyboard / illustration"><img src="photos/design/storyboard-head-in-the-clouds.jpg" alt="Illustrated storyboard: a girl whose head is in a cloud until her pet pulls her back to reality" width="1047" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>01 / DESIGN</span><span>head in the clouds — storyboard / illustration</span></figcaption></figure>
+        <figure class="photo-card" data-mobile-full="top"><button type="button" class="photo-open" data-caption="head in the clouds — storyboard / illustration"><img src="photos/design/storyboard-head-in-the-clouds.jpg" alt="Illustrated storyboard: a girl whose head is in a cloud until her pet pulls her back to reality" width="1047" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>01 / DESIGN</span><span>head in the clouds — storyboard / illustration</span></figcaption></figure>
         <figure class="photo-card"><button type="button" class="photo-open" data-caption="PhotoSummit &#x27;25 — poster series"><img src="photos/design/photosummit-25-posters.jpg" alt="PhotoSummit &#x27;25 poster series for the VIT Photography Club" width="1164" height="1516" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>02 / DESIGN</span><span>PhotoSummit &#x27;25 — poster series</span></figcaption></figure>
         <figure class="photo-card"><button type="button" class="photo-open" data-caption="certificate design — student council"><img src="photos/design/certificate-navy.jpg" alt="Certificate of appreciation design with a navy border" width="597" height="844" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>03 / DESIGN</span><span>certificate design — student council</span></figcaption></figure>
+        <figure class="photo-card insta-card" data-ratio="1.75" data-mobile-full="bottom">
+          <div class="reel-frame"><iframe src="https://www.instagram.com/p/DZK_yEWCx-b/embed/" title="Instagram post with more designs" loading="lazy" scrolling="no" allowtransparency="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+          <figcaption class="card-meta"><span>✦ / INSTAGRAM</span><a href="https://www.instagram.com/p/DZK_yEWCx-b/" target="_blank" rel="noopener">more on instagram ↗</a></figcaption>
+        </figure>
         <figure class="photo-card"><button type="button" class="photo-open" data-caption="certificate design — ornate version"><img src="photos/design/certificate-ornate.jpg" alt="Certificate of appreciation design with ornate corners" width="605" height="852" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>04 / DESIGN</span><span>certificate design — ornate version</span></figcaption></figure>
         <figure class="photo-card"><button type="button" class="photo-open" data-caption="certificate template — VIT"><img src="photos/design/certificate-gold-template.jpg" alt="Gold and navy certificate of appreciation template" width="1129" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>05 / DESIGN</span><span>certificate template — VIT</span></figcaption></figure>
-      </div>
-      <h3 class="video-group-title"><span>✳</span> MORE ON INSTAGRAM</h3>
-      <div class="insta-post">
-        <div class="reel-frame"><iframe src="https://www.instagram.com/p/DZK_yEWCx-b/embed/" title="Instagram post with more designs" loading="lazy" scrolling="no" allowtransparency="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
-        <div class="video-meta"><span class="video-tag tag-stop">✳ DESIGN</span><a href="https://www.instagram.com/p/DZK_yEWCx-b/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
       </div>
     </section>
 
@@ -763,10 +822,10 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
       </div>
       <h3 class="video-group-title"><span>?!</span> AND THE ACTUAL JUNK</h3>
       <div class="junk-box">
-        <button class="junk-item" data-junk="A tiny idea that might become a big thing."><span>✳</span> unfinished idea.txt</button>
-        <button class="junk-item" data-junk="A collection of oddly specific thoughts."><span>☻</span> brain-noise.doc</button>
-        <button class="junk-item" data-junk="This one is just here because it felt right."><span>♡</span> miscellaneous.zip</button>
-        <button class="junk-item" data-junk="Congratulations, you found a very important nothing."><span>★</span> absolutely-nothing.exe</button>
+        <button type="button" class="junk-item" data-pop-title="ACCESS DENIED 🔒" data-pop-text="i would tell you what this idea is… but you'd copy it. it's that good. kerg has been sworn to secrecy (he was paid in one fly)."><span>✳</span> unfinished idea.txt</button>
+        <button type="button" class="junk-item" data-pop-title="NOW STREAMING: HUMAN BRAIN" data-pop-text="currently playing: one song lyric on loop, 14 open tabs, a to-do list, and an argument from 2019 she is still winning in the shower."><span>☻</span> brain-noise.doc</button>
+        <button type="button" class="junk-item" data-pop-title="FILE TOO CHAOTIC TO OPEN" data-pop-text="contains: 47 screenshots, 3 half-finished playlists, and a voice note that just says "IDEA!!". nobody knows what the idea was. not even the idea."><span>♡</span> miscellaneous.zip</button>
+        <button type="button" class="junk-item" data-pop-title="CONGRATULATIONS 🏆" data-pop-text="you opened absolutely nothing. kerg is genuinely proud. that is the most productive thing anyone has done in this pond today."><span>★</span> absolutely-nothing.exe</button>
       </div>
     </section>
 
@@ -774,7 +833,7 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
       <div class="section-heading"><div><p class="eyebrow">06 — OPEN TABS IN MY BRAIN</p><h2>BLOGS & POEMS<span class="heading-dot">.</span></h2></div><p>For thoughts that wouldn't leave me alone.</p></div>
       <h3 class="video-group-title"><span>✎</span> BLOGS</h3>
       <div class="blog-grid">
-        <article class="blog-card"><div class="blog-thumb"><img src="photos/design/photosummit-25-posters.jpg" alt="" loading="lazy" style="object-position:center 30%"></div><div class="blog-body"><span class="file-tag">published on akartha.com</span><h3>DESIGN IS NOT DECORATION</h3><p class="blog-sub">how strategic design builds stronger brands</p><p>Why good design is a strategy, not just a coat of paint — and how it helps brands build trust and stand out.</p><a class="text-button" href="https://akartha.com/design-is-not-decoration-how-strategic-design-builds-stronger-brands/" target="_blank" rel="noopener">READ ON AKARTHA ↗</a></div></article>
+        <article class="blog-card"><div class="blog-thumb"><img src="photos/blog/design-not-decoration.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="blog-body"><span class="file-tag">published on akartha.com</span><h3>DESIGN IS NOT DECORATION</h3><p class="blog-sub">how strategic design builds stronger brands</p><p>Why good design is a strategy, not just a coat of paint — and how it helps brands build trust and stand out.</p><a class="text-button" href="https://akartha.com/design-is-not-decoration-how-strategic-design-builds-stronger-brands/" target="_blank" rel="noopener">READ ON AKARTHA ↗</a></div></article>
         <article class="blog-card"><div class="blog-thumb"><img src="photos/sunset-wanderer.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="blog-body"><span class="file-tag">blog-01.txt</span><h3>NOBODY HAS IT ALL FIGURED OUT</h3><p>At this point I don’t think anyone has everything figured out in life Like… genuinely. We all are just a bunch of kids trying to figure out stuff No matter how put…</p><button type="button" class="text-button" data-read="blog-life">READ MORE ↗</button></div></article>
         <article class="blog-card"><div class="blog-thumb"><img src="photos/kid-laughing.jpg" alt="" loading="lazy" style="object-position:center 25%"></div><div class="blog-body"><span class="file-tag">blog-02.txt</span><h3>WHERE IS THE BALANCE?</h3><p>the more i watch movies these days the more i realise how much everything has changed why are we chasing all these commercial films i am not against commercial films but…</p><button type="button" class="text-button" data-read="blog-movies">READ MORE ↗</button></div></article>
         <article class="blog-card"><div class="blog-thumb"><img src="photos/flower-market.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="blog-body"><span class="file-tag">personal-report.txt</span><h3>DIET CULTURE IS NOT THE ENEMY</h3><p class="blog-sub">a personal report</p><p>According to the recent survey conducted at the Chartswells higher education institute involving around 80,000 students participated it was found that young adults…</p><button type="button" class="text-button" data-read="blog-diet">READ MORE ↗</button></div></article>
@@ -903,7 +962,7 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
     <section class="work-section section about-human" id="about-human">
       <div class="section-heading"><div><p class="eyebrow">07 — THE HUMAN BEHIND THE FROG</p><h2>ABOUT THE HUMAN<span class="heading-dot">.</span></h2></div><p>kerg says this part is legally required.</p></div>
       <div class="about-human-grid">
-        <article class="about-human-card"><div class="about-human-avatar"><img src="photos/about-dhavanithi.jpg" alt="Dhavanithi holding a camera on a gimbal" width="725" height="947" loading="lazy"></div><h3>THIS IS DHAVANITHI ✿</h3><p>A Visual Communication student who likes collecting moments, noticing little details, and turning ideas into stories.</p><div class="about-tags"><span>PHOTOGRAPHY</span><span>VIDEO</span><span>DESIGN</span><span>STORYTELLING</span></div></article>
+        <article class="about-human-card"><div class="about-human-avatar"><img class="pixel-avatar" src="photos/dhavanithi-pixel.png" alt="Pixel-art Dhavanithi in a black blazer, arms crossed, smiling" width="384" height="480" loading="lazy"></div><h3>THIS IS DHAVANITHI ✿</h3><p>A Visual Communication student who likes collecting moments, noticing little details, and turning ideas into stories.</p><div class="about-tags"><span>PHOTOGRAPHY</span><span>VIDEO</span><span>DESIGN</span><span>STORYTELLING</span></div></article>
         <article class="about-human-card"><p class="eyebrow">A NOTE FROM THE HUMAN</p><h3>WHAT I MAKE, AND WHY</h3><p>Somewhere between photography, videography, design, stop motion, and writing, I keep finding new ways to tell stories. This little corner of the internet is where my finished work, experiments, unfinished ideas, and creative detours live.</p><p><strong>kerg'S REVIEW:</strong> “she makes the art. i provide emotional support. by emotional support, i mean i sit here and complain.”</p><div class="kerg-intro-actions"><button type="button" id="askkergAboutHuman">ASK kerg ABOUT ME</button><a class="pixel-button secondary" href="#home">BACK TO kerg ↑</a></div><p id="aboutkergReply" aria-live="polite"></p><div class="find-me"><p class="eyebrow">FIND ME ONLINE</p><div class="kerg-intro-actions"><a class="pixel-button primary" href="https://www.instagram.com/dhava__o_o__/" target="_blank" rel="noopener">INSTAGRAM @dhava__o_o__ ↗</a><a class="pixel-button secondary" href="https://open.spotify.com/user/31fuwlvopognwrzhud4abqob6rtq" target="_blank" rel="noopener">♫ MY SPOTIFY ↗</a></div></div></article>
       </div>
     </section>
@@ -1632,13 +1691,21 @@ noteForm.addEventListener("submit", async e => {
       g.cols = cols;
       const columns = Array.from({ length: cols }, () => { const c = document.createElement('div'); c.className = 'masonry-col'; return c; });
       const heights = new Array(cols).fill(0);
+      const before = [], after = [];
       g.items.forEach(item => {
+        item.classList.remove('mobile-full');
+        if (cols < 3 && item.dataset.mobileFull) {
+          item.classList.add('mobile-full');
+          (item.dataset.mobileFull === 'top' ? before : after).push(item);
+          return;
+        }
         const img = item.querySelector('img');
+        const ratio = item.dataset.ratio ? +item.dataset.ratio : +img.getAttribute('height') / +img.getAttribute('width');
         const k = heights.indexOf(Math.min(...heights));
         columns[k].appendChild(item);
-        heights[k] += (+img.getAttribute('height') / +img.getAttribute('width')) + .15;
+        heights[k] += ratio + .15;
       });
-      g.grid.replaceChildren(...columns);
+      g.grid.replaceChildren(...before, ...columns, ...after);
       g.grid.classList.add('is-masonry');
     });
   }
@@ -1741,6 +1808,63 @@ document.querySelectorAll('.yt-poster').forEach(poster => {
   document.getElementById('readerClose').addEventListener('click', close);
   backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !backdrop.hidden) close(); });
+})();
+</script>
+
+<script>
+/* Final pass: jump menus after every section, junk drawer pop-ups and the visitor counter. */
+(() => {
+  /* 1. A little menu at the end of every section: back to the main menu, or hop somewhere else. */
+  const STOPS = [
+    ['photography', 'PHOTOS'], ['videography', 'VIDEOS'], ['stopmotion', 'STOP MOTION'], ['design', 'DESIGN'],
+    ['junk', 'JUNK DRAWER'], ['words', 'BLOGS & POEMS'], ['about-kerg', 'ABOUT kerg'], ['about-human', 'ABOUT ME'],
+    ['join-pond', 'SAY HI'], ['game', 'GAME']
+  ];
+  STOPS.forEach(([id]) => {
+    const section = document.getElementById(id);
+    if (!section) return;
+    const nav = document.createElement('nav');
+    nav.className = 'section-jump';
+    nav.setAttribute('aria-label', 'Jump to another section');
+    const home = document.createElement('a');
+    home.className = 'jump-home'; home.href = '#map'; home.textContent = '↑ MAIN MENU';
+    const label = document.createElement('span');
+    label.className = 'jump-label'; label.textContent = 'or hop to:';
+    nav.append(home, label);
+    STOPS.filter(([other]) => other !== id).forEach(([other, name]) => {
+      const link = document.createElement('a');
+      link.href = `#${other}`; link.textContent = name;
+      nav.append(link);
+    });
+    (section.classList.contains('game-section') ? section.querySelector('.game-copy') : section).append(nav);
+  });
+
+  /* 2. Junk drawer files each open their own silly pop-up. */
+  const pop = document.getElementById('randomPop');
+  const popTitle = document.getElementById('randomPopTitle');
+  const popText = document.getElementById('randomPopText');
+  document.querySelectorAll('[data-pop-title]').forEach(button => button.addEventListener('click', () => {
+    popTitle.textContent = button.dataset.popTitle;
+    popText.textContent = button.dataset.popText;
+    pop.classList.add('visible');
+    document.getElementById('randomPopClose').focus();
+    if (typeof say === 'function') say('ribbit. you opened a file. bold move.');
+  }));
+  document.getElementById('surpriseNav')?.addEventListener('click', () => { popTitle.textContent = 'A VERY IMPORTANT SURPRISE'; });
+
+  /* 3. Visitor counter: counts each browser once per visit, only once the site is online. */
+  const counter = document.getElementById('visitorCounter');
+  const digits = document.getElementById('visitorDigits');
+  if (!/^https?:$/.test(location.protocol)) { counter.title = 'The counter starts once the site is online'; return; }
+  let counted = false;
+  try { counted = sessionStorage.getItem('kergCounted') === '1'; } catch (e) {}
+  const url = `https://abacus.jasoncameron.dev/${counted ? 'get' : 'hit'}/dhava-kerg-pond/visits`;
+  fetch(url).then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+    const value = Number(data.value);
+    if (!Number.isFinite(value)) throw new Error('no count');
+    digits.textContent = String(value).padStart(6, '0');
+    try { sessionStorage.setItem('kergCounted', '1'); } catch (e) {}
+  }).catch(() => { counter.hidden = true; });
 })();
 </script>
 
