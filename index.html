@@ -483,6 +483,62 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
   .video-card-wide, .video-card-half { grid-column: auto; }
   .reel-frame iframe { height: 600px; }
 }
+
+/* ===== Design, junk drawer, blogs & poems, reader, music ===== */
+.video-group-title small { font: 10px var(--mono); text-transform: none; opacity: .7; }
+.insta-post { max-width: 420px; }
+.insta-post .reel-frame { margin: 0; }
+.insta-post .reel-frame iframe { height: 600px; }
+.insta-post .video-meta { margin: 0; max-width: 420px; }
+.video-wall .video-card-half { grid-column: span 1; }
+.tag-ad { background: var(--orange); }
+.social-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 50px; }
+.social-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; background: white; border: var(--line); box-shadow: 5px 5px 0 var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; min-width: 0; }
+.social-card:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+.social-badge { display: grid; place-items: center; width: 54px; height: 54px; border: var(--line); border-radius: 50%; font: 11px var(--pixel); }
+.social-name { font: 10px/1.7 var(--pixel); }
+.social-handle { font: 11px var(--mono); overflow-wrap: anywhere; }
+.social-go { margin-top: auto; font: 8px var(--pixel); border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+#junk .junk-box { margin-top: 0; }
+.blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 50px; }
+.blog-card { display: grid; grid-template-columns: 42% 1fr; background: #fff0f5; border: var(--line); box-shadow: 6px 6px 0 var(--ink); min-width: 0; overflow: hidden; }
+.blog-card:nth-child(4n+2), .blog-card:nth-child(4n+3) { background: #eee6ff; }
+.blog-thumb { border-right: var(--line); min-height: 220px; background: var(--ink); }
+.blog-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.blog-body { padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.blog-body h3 { font: 11px/1.8 var(--pixel); margin: 14px 0 2px; }
+.blog-sub { font: 11px var(--mono); margin: 0 0 6px; opacity: .75; }
+.blog-body > p:not(.blog-sub) { line-height: 1.6; font-size: 14px; margin: 6px 0 14px; }
+.blog-body .text-button { margin-top: auto; text-decoration: none; }
+.poem-preview { font-style: italic; }
+.reader-backdrop { position: fixed; inset: 0; z-index: 1500; background: rgba(20,18,32,.78); overflow-y: auto; padding: 40px 18px; }
+.reader-backdrop[hidden] { display: none; }
+.reader { position: relative; max-width: 680px; margin: 0 auto; background: var(--paper); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--lilac); padding: 34px 38px 40px; animation: note-in .18s steps(3, end); }
+.reader h3 { font: clamp(14px, 2.4vw, 20px)/1.6 var(--pixel); margin: 8px 0 22px; }
+.reader-body p { font-size: 17px; line-height: 1.75; margin: 0 0 1em; }
+.reader-body .verse { font-style: italic; padding-left: 16px; border-left: 3px solid var(--pink); }
+.reader-break { border: 0; text-align: center; margin: 26px 0; }
+.reader-break::after { content: "✦  ✦  ✦"; color: #d64f88; font-size: 12px; letter-spacing: .3em; }
+.find-me { margin-top: 18px; }
+.find-me .pixel-button { text-transform: none; }
+.music-player { position: fixed; z-index: 45; left: 18px; bottom: 18px; width: min(330px, calc(100vw - 36px)); background: var(--paper); border: var(--line); box-shadow: 5px 5px 0 var(--ink); transform: translateY(calc(100% + 40px)); transition: transform .3s ease; }
+.music-player.open { transform: none; }
+.music-player-bar { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; background: var(--lime); border-bottom: var(--line); font: 8px var(--pixel); }
+.music-player-bar button { border: 0; background: transparent; font: 10px var(--pixel); padding: 0 4px; }
+#spotifyEmbed { min-height: 80px; }
+#spotifyEmbed iframe { display: block; border: 0; }
+.music-fallback { display: block; padding: 28px 12px; font: 11px var(--mono); text-align: center; }
+@media (max-width: 1000px) { .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .blog-card { grid-template-columns: 1fr; } .blog-thumb { border-right: 0; border-bottom: var(--line); height: 190px; min-height: 0; } }
+@media (max-width: 760px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .social-grid { gap: 12px; }
+  .social-card { padding: 13px; }
+  .social-name { font-size: 8px; }
+  .social-handle { font-size: 9px; }
+  .reader { padding: 26px 18px 30px; }
+  .reader-body p { font-size: 16px; }
+  .music-player { left: 8px; bottom: 8px; width: calc(100vw - 110px); }
+}
 </style>
 </head>
 <body>
@@ -666,16 +722,46 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
     </section>
 
     <section class="work-section section" id="design">
-      <div class="section-heading"><div><p class="eyebrow">04 — MADE ON PURPOSE (MOSTLY)</p><h2>DESIGN STUFF<span class="heading-dot">.</span></h2></div><p>Posters, identities, experiments and pixels.</p></div>
-      <div class="design-grid">
-        <article class="design-tile design-tile-a"><span>YOUR DESIGN</span><strong>BIG<br>IDEAS!</strong><small>poster / 2026</small></article>
-        <article class="design-tile design-tile-b"><span>DESIGN FILE 02</span><strong>LOOK<br>AT THIS</strong><small>branding / visual play</small></article>
-        <article class="design-tile design-tile-c"><span>DESIGN FILE 03</span><strong>MADE<br>WITH ♥</strong><small>layout / experiment</small></article>
+      <div class="section-heading"><div><p class="eyebrow">04 — MADE ON PURPOSE (MOSTLY)</p><h2>DESIGN STUFF<span class="heading-dot">.</span></h2></div><p>Posters, illustrations, certificates and pixels. Tap any piece to see it bigger.</p></div>
+      <div class="photo-grid">
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="head in the clouds — storyboard / illustration"><img src="photos/design/storyboard-head-in-the-clouds.jpg" alt="Illustrated storyboard: a girl whose head is in a cloud until her pet pulls her back to reality" width="1047" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>01 / DESIGN</span><span>head in the clouds — storyboard / illustration</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="PhotoSummit &#x27;25 — poster series"><img src="photos/design/photosummit-25-posters.jpg" alt="PhotoSummit &#x27;25 poster series for the VIT Photography Club" width="1164" height="1516" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>02 / DESIGN</span><span>PhotoSummit &#x27;25 — poster series</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="certificate design — student council"><img src="photos/design/certificate-navy.jpg" alt="Certificate of appreciation design with a navy border" width="597" height="844" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>03 / DESIGN</span><span>certificate design — student council</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="certificate design — ornate version"><img src="photos/design/certificate-ornate.jpg" alt="Certificate of appreciation design with ornate corners" width="605" height="852" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>04 / DESIGN</span><span>certificate design — ornate version</span></figcaption></figure>
+        <figure class="photo-card"><button type="button" class="photo-open" data-caption="certificate template — VIT"><img src="photos/design/certificate-gold-template.jpg" alt="Gold and navy certificate of appreciation template" width="1129" height="1600" loading="lazy" decoding="async"></button><figcaption class="card-meta"><span>05 / DESIGN</span><span>certificate template — VIT</span></figcaption></figure>
+      </div>
+      <h3 class="video-group-title"><span>✳</span> MORE ON INSTAGRAM</h3>
+      <div class="insta-post">
+        <div class="reel-frame"><iframe src="https://www.instagram.com/p/DZK_yEWCx-b/embed/" title="Instagram post with more designs" loading="lazy" scrolling="no" allowtransparency="true" allow="clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+        <div class="video-meta"><span class="video-tag tag-stop">✳ DESIGN</span><a href="https://www.instagram.com/p/DZK_yEWCx-b/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
       </div>
     </section>
 
     <section class="work-section section" id="junk">
       <div class="section-heading"><div><p class="eyebrow">05 — NO NICHE, JUST VIBES</p><h2>THE JUNK DRAWER<span class="heading-dot">.</span></h2></div><p>Things that refuse to fit into a category. Relatable.</p></div>
+      <h3 class="video-group-title"><span>@</span> SOCIAL MEDIA PAGES <small>worked with during my internship</small></h3>
+      <div class="social-grid">
+        <a class="social-card" href="https://www.instagram.com/1to3foodsofficial/" target="_blank" rel="noopener"><span class="social-badge" style="background:var(--orange)">1→3</span><span class="social-name">1TO3 FOODS</span><span class="social-handle">@1to3foodsofficial</span><span class="social-go">VIEW PAGE ↗</span></a>
+        <a class="social-card" href="https://www.instagram.com/atticagoldcompany.india/" target="_blank" rel="noopener"><span class="social-badge" style="background:var(--lime)">AG</span><span class="social-name">ATTICA GOLD COMPANY</span><span class="social-handle">@atticagoldcompany.india</span><span class="social-go">VIEW PAGE ↗</span></a>
+        <a class="social-card" href="https://www.instagram.com/surakshagroup/" target="_blank" rel="noopener"><span class="social-badge" style="background:var(--blue)">SG</span><span class="social-name">SURAKSHA GROUP</span><span class="social-handle">@surakshagroup</span><span class="social-go">VIEW PAGE ↗</span></a>
+        <a class="social-card" href="https://www.instagram.com/lagomstudio.official/" target="_blank" rel="noopener"><span class="social-badge" style="background:var(--pink)">LS</span><span class="social-name">LAGOM STUDIO</span><span class="social-handle">@lagomstudio.official</span><span class="social-go">VIEW PAGE ↗</span></a>
+      </div>
+      <h3 class="video-group-title"><span>▶</span> AD PRODUCTIONS I WAS PART OF</h3>
+      <div class="video-wall">
+        <article class="video-card video-card-half">
+          <button type="button" class="yt-poster" data-yt="_MUelbN85zQ" aria-label="Play ad production 1"><img src="https://i.ytimg.com/vi/_MUelbN85zQ/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-ad">▶ AD FILM</span><a href="https://youtu.be/_MUelbN85zQ" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
+        <article class="video-card video-card-half">
+          <button type="button" class="yt-poster" data-yt="zwCf5HUoQjA" aria-label="Play ad production 2"><img src="https://i.ytimg.com/vi/zwCf5HUoQjA/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-ad">▶ AD FILM</span><a href="https://youtu.be/zwCf5HUoQjA" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
+        <article class="video-card video-card-half">
+          <button type="button" class="yt-poster" data-yt="knkorPyhWrA" aria-label="Play ad production 3"><img src="https://i.ytimg.com/vi/knkorPyhWrA/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-ad">▶ AD FILM</span><a href="https://youtu.be/knkorPyhWrA" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
+      </div>
+      <h3 class="video-group-title"><span>?!</span> AND THE ACTUAL JUNK</h3>
       <div class="junk-box">
         <button class="junk-item" data-junk="A tiny idea that might become a big thing."><span>✳</span> unfinished idea.txt</button>
         <button class="junk-item" data-junk="A collection of oddly specific thoughts."><span>☻</span> brain-noise.doc</button>
@@ -686,10 +772,123 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
 
     <section class="work-section section" id="words">
       <div class="section-heading"><div><p class="eyebrow">06 — OPEN TABS IN MY BRAIN</p><h2>BLOGS & POEMS<span class="heading-dot">.</span></h2></div><p>For thoughts that wouldn't leave me alone.</p></div>
-      <div class="writing-grid">
-        <article class="writing-card"><span class="file-tag">poem.txt</span><div class="writing-mark">“</div><h3>A PLACEHOLDER FOR A POEM</h3><p>Your words go here. Maybe a little rain, a song, a flower, or something you can't quite explain.</p><button class="text-button" data-junk="Replace this with a poem excerpt, then link the card to the full piece.">OPEN NOTE ↗</button></article>
-        <article class="writing-card writing-card-lilac"><span class="file-tag">blog-entry.txt</span><div class="writing-mark">✎</div><h3>THINGS I KEEP NOTICING</h3><p>A little space for essays, film thoughts, tiny observations and other late-night tabs.</p><button class="text-button" data-junk="Replace this with your blog intro or a link to the full post.">READ MORE ↗</button></article>
+      <h3 class="video-group-title"><span>✎</span> BLOGS</h3>
+      <div class="blog-grid">
+        <article class="blog-card"><div class="blog-thumb"><img src="photos/design/photosummit-25-posters.jpg" alt="" loading="lazy" style="object-position:center 30%"></div><div class="blog-body"><span class="file-tag">published on akartha.com</span><h3>DESIGN IS NOT DECORATION</h3><p class="blog-sub">how strategic design builds stronger brands</p><p>Why good design is a strategy, not just a coat of paint — and how it helps brands build trust and stand out.</p><a class="text-button" href="https://akartha.com/design-is-not-decoration-how-strategic-design-builds-stronger-brands/" target="_blank" rel="noopener">READ ON AKARTHA ↗</a></div></article>
+        <article class="blog-card"><div class="blog-thumb"><img src="photos/sunset-wanderer.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="blog-body"><span class="file-tag">blog-01.txt</span><h3>NOBODY HAS IT ALL FIGURED OUT</h3><p>At this point I don’t think anyone has everything figured out in life Like… genuinely. We all are just a bunch of kids trying to figure out stuff No matter how put…</p><button type="button" class="text-button" data-read="blog-life">READ MORE ↗</button></div></article>
+        <article class="blog-card"><div class="blog-thumb"><img src="photos/kid-laughing.jpg" alt="" loading="lazy" style="object-position:center 25%"></div><div class="blog-body"><span class="file-tag">blog-02.txt</span><h3>WHERE IS THE BALANCE?</h3><p>the more i watch movies these days the more i realise how much everything has changed why are we chasing all these commercial films i am not against commercial films but…</p><button type="button" class="text-button" data-read="blog-movies">READ MORE ↗</button></div></article>
+        <article class="blog-card"><div class="blog-thumb"><img src="photos/flower-market.jpg" alt="" loading="lazy" style="object-position:center"></div><div class="blog-body"><span class="file-tag">personal-report.txt</span><h3>DIET CULTURE IS NOT THE ENEMY</h3><p class="blog-sub">a personal report</p><p>According to the recent survey conducted at the Chartswells higher education institute involving around 80,000 students participated it was found that young adults…</p><button type="button" class="text-button" data-read="blog-diet">READ MORE ↗</button></div></article>
       </div>
+      <h3 class="video-group-title"><span>“</span> POEMS</h3>
+      <div class="writing-grid poem-grid">
+        <article class="writing-card"><span class="file-tag">poem-01.txt</span><div class="writing-mark">“</div><h3>WILL THERE EVER BE A DAY</h3><p class="poem-preview">will there ever be a day when happiness isn’t haunting<br>when sadness doesn&#x27;t creep out from behind with a smile<br>when love isn&#x27;t something i have to beg for but something thats just exists…</p><button type="button" class="text-button" data-read="poem-day">READ THE POEM ↗</button></article>
+        <article class="writing-card writing-card-lilac"><span class="file-tag">poem-02.txt</span><div class="writing-mark">“</div><h3>WHAT ABOUT THE PEOPLE</h3><p class="poem-preview">what about the people<br>that don&#x27;t fit in anywhere<br>so what are we then…</p><button type="button" class="text-button" data-read="poem-people">READ THE POEM ↗</button></article>
+        <article class="writing-card"><span class="file-tag">poem-03.txt</span><div class="writing-mark">“</div><h3>THE HALL OF SILENCE</h3><p class="poem-preview">A tiny soul takes her first leap<br>barefoot into the , oblivion of passing time<br>Behind her the motionless world . glows dimly…</p><button type="button" class="text-button" data-read="poem-hall">READ THE POEM ↗</button></article>
+        <article class="writing-card writing-card-lilac"><span class="file-tag">poem-04.txt</span><div class="writing-mark">“</div><h3>IF DEATH FEELS LIKE HOME</h3><p class="poem-preview">If death feels like home, I&#x27;d run to it with open arms - but these days, it&#x27;s your shadow I chase,<br>even though you&#x27;ve never asked me to.<br>Why does loving you scare me so much?…</p><button type="button" class="text-button" data-read="poem-ocean">READ THE POEM ↗</button></article>
+      </div>
+    <template id="read-blog-life" data-title="NOBODY HAS IT ALL FIGURED OUT" data-kind="BLOG ✎ blog-01.txt">
+<p>At this point I don’t think anyone has everything figured out in life</p>
+<p>Like… genuinely.</p>
+<p>We all are just a bunch of kids trying to figure out stuff</p>
+<p>No matter how put together we all look on Instagram, nor how confident we sound in class, or how “sorted” others life may seems  there’s always a small part of them  a small part of us that always just  keeps on guessing their way through everything.</p>
+<p>And honestly?</p>
+<p>Knowing that’s kind of comforting.</p>
+<p>Because most days, we all wanna wake up with a proper plan in my head….. and by the end of the day as we all know, nothing  goes exactly how we imagined.</p>
+<p>There are days where we all feel super productive, like we are finally becoming the person we always wanted  to be.</p>
+<p>On the other days? We are  just lying in bed, overthinking everything about the future career to that one awkward conversation with someone you like from three years ago.</p>
+<hr class="reader-break">
+<p>It’s just very weird how life is like that . Where there are like  extreme highs or lows sometime, others are just constant in-between. A mix of excitement, lots of confusion, some motivation, and the feeling of being stuck.</p>
+<p>There are moments when everything feels aligned. You’re doing what you love, you feel confident, and for a second, you’re like, “Yeah, I’ve got this.”<br>And then suddenly, one small thing happens</p>
+<p>and then boom</p>
+<p>you’re questioning everything again.</p>
+<p>And you feel like you have hit rockbottom again,</p>
+<p>Then the thoughts of</p>
+<p class="verse">Am I doing enough?<br>Am I wasting time?<br>Am I even on the right path?</p>
+<p>pull up again</p>
+<hr class="reader-break">
+<p class="verse">We  keep on  asking questions about the future<br>for which we always dont have answers for ,<br>we do that while ignoring the present<br>which we should probably appreciate.</p>
+<hr class="reader-break">
+<p>These thoughts don’t come once in a while..</p>
+<p>They come often.</p>
+<p>Too often.</p>
+<p>Which is very scary if we think it</p>
+<p>But we should start realizing is that , maybe. Not maybe actually life isn’t about having everything figured out.</p>
+<p>Maybe it’s about learning how to be okay without having all the answers.</p>
+<p>And living the life to the fullest I heard about this saying back in my fifth grade wasn’t able to understand it back then ,But now if I think about it thats all I wanna do with my life.</p>
+<hr class="reader-break">
+<p class="verse">What’s life?<br>Isn’t it just a four-letter word —<br>L<br>I<br>F<br>E.</p>
+<p class="verse">So short.<br>So clean.<br>But it tears at every seam.</p>
+<p class="verse">They say it’s living, it’s breathing<br>but I guess I’m caught inside a dream,<br>or maybe just a scream.</p>
+<p class="verse">They say, “Swim.”<br>It means don’t drown.<br>Then why do I sink<br>every time I look up?</p>
+<p class="verse">Why does my chest<br>feel like it’s not supposed to breathe,<br>and my brain<br>like it’s supposed to scream</p>
+<p class="verse">when all I’m doing<br>is just trying to be?</p>
+<p class="verse">Why is life<br>not life like at all?<br>Why do I stumble<br>when no one sees me fall?</p>
+<hr class="reader-break">
+<p>We’re are out here constantly comparing ourselves to others.</p>
+<p>Someone is  out there doing better, achieving more, moving faster.</p>
+<p>And it makes us feel like we’re behind.</p>
+<p>But the truth is, life was never a race for us feel like we are behind</p>
+<p>And we need to understand that .</p>
+<hr class="reader-break">
+<p>I think a lot of us are just trying to balance things like dreams, expectations, pressure, happiness.</p>
+<p>We all are trying to be ambitious but also not burn out.</p>
+<p>Trying to care, but not overthink.</p>
+<p>Trying to move forward without feeling lost.</p>
+<p>It’s exhausting sometimes.</p>
+<p>To be honest all the times</p>
+<p>But in between all these chaos, there are small moments that make everything feel okay again. Random laughter with friends. Listening to a song that hits a little too hard. Finishing something you started. Even just sitting quietly and feeling at peace for a minute.</p>
+<hr class="reader-break">
+<p>Those moments matter more than we realize.</p>
+<p>We all are still figuring things out.</p>
+<p>And we need to realize that we always don’t need to have a clear roadmap,</p>
+<p>The confusion, the trial and error, the small wins is actually what life is supposed to feel like</p>
+<p>Without these life will not be anything</p>
+<p>It will not mean anything</p>
+<p>All these inconveniences are the ones that makes it real</p>
+<p>Not perfect.</p>
+<p>Not planned.</p>
+<p>Just… real.</p>
+<hr class="reader-break">
+<p class="verse">so here i am,<br>not finished,<br>not certain,<br>but still going.</p>
+<hr class="reader-break">
+<p>So to everyone who feel like you’re behind,</p>
+<p>or lost,</p>
+<p>or not doing enough</p>
+<p>All I could say is its alright</p>
+<p>you’re not alone.<br>We’re all just trying, failing, learning, and growing at our own pace.</p>
+<p>And maybe that’s enough for now.</p>
+<p>We all need to accept that.</p>
+    </template>
+    <template id="read-blog-movies" data-title="WHERE IS THE BALANCE?" data-kind="BLOG ✎ blog-02.txt">
+<p class="verse">the more i watch movies these days<br>the more i realise<br>how much everything has changed<br>why are we chasing all these commercial films<br>i am not against commercial films<br>but where have we reached because of this pursuit</p>
+<p class="verse">we have reached a point<br>where almost everything that comes out is an A-rated movie<br>whether it has obscenity or bloodshed, it&#x27;s A-rated<br>every movie has a song that&#x27;s unrelated to the whole movie<br>it&#x27;s there for the commercial appeal of the movie</p>
+<p class="verse">i miss movies like pasanga 2 or little soldiers<br>ik we&#x27;ve had some really great movies in this period also<br>like meiyazhagan  and  dorothy<br>but there is still a lot of  A-rated movies in comparison are our  kids are gonna grow up watching</p>
+<p class="verse">i am not against all this<br>all i&#x27;m asking is where is the balance<br>the comedy genre seems to have been almost eradicated<br>it&#x27;s always nice to have some equilibrium in these kinda things<br>i would like to know what you guys think regarding this</p>
+    </template>
+    <template id="read-blog-diet" data-title="DIET CULTURE IS NOT THE ENEMY" data-kind="BLOG ✎ personal-report.txt">
+<p>According to the recent survey conducted at the  Chartswells higher education institute involving around 80,000 students participated it was found that young adults prefer a different  eating habits compared past few generations . Lets deep dive into this to understand what has caused this change .Firstly , as a University  student right now I could not agree more to this report cause now as a generation we are more focused on the diet culture and related trends. Diet culture  has become a major part of our lifestyle due to the major influence it has on social media platforms where lifestyle content  is very popular from where we get into specific food preferences like - clean eating habits ,veganism, keto or intermittent fasting. This constant exposure shapes preferences and shapes the view of young people prioritizing health , body image , and a active lifestyle</p>
+<p>But if we ignore all this most us prefer these food habits cause this feels like the right vibe ,My friends and I talk about macros and gut health cause it feels like the new normal . Protein intake ,Calorie deficit , Plant based swaps are no longer niche topics . It feels like the new normal , and honestly sometimes just sometimes it feels like if we don’t adapt we would be left out in simpler terms this feels like a social identity  at this point</p>
+<p>At the same time,  I will say that this shift is not just about aesthetics . The survey also highlights that students are paying more attention to functional eating where food that boosts energy, improves focus, and supports athletic performance. High protein meals, non processed food options, and dairy free alternatives are not just preferences but conscious choices made by us . Compared to previous generations who might  have focused more on convenience or taste alone, our generation looks at labels, ingredients, and long-term effects of the food.</p>
+<p>Another interesting shift that will help us support this idea is the recent studies that show that Gen Z consume less alcohol compared to the millennials and previous generations.The reason again circles back to health consciousness, fitness goals, mental clarity, and overall well-being. Being “healthy” is no longer limited to food it extends as a   lifestyle decisions.</p>
+<p>However when I do supper the diet culture win many ways because it encourages healthy lifestyle , I do believe it should exist within the  limits and not turn into obsession . Cause constantly counting calories, fearing certain foods , or  even attaching guilt to eating can take away the joy of food</p>
+<p>Our generation is well informed , we do understand  food and nutrition much better .But at the end of the day, it should not just be about fitting into a trend or  trying to maintaining a certain image. It should be about feeling good, both physically and mentally.</p>
+<p>Diet culture is not the enemy. Lack of balance which is .</p>
+<p>And maybe that’s the real shift we need its not just in what we eat, but in how aware we are of why we eat it.</p>
+    </template>
+    <template id="read-poem-day" data-title="WILL THERE EVER BE A DAY" data-kind="POEM “ poem-01.txt">
+<p class="verse">will there ever be a day when happiness isn’t haunting<br>when sadness doesn&#x27;t creep out from behind with a smile<br>when love isn&#x27;t something i have to beg for but something thats just exists<br>when i no longer believe that i am the problem that i am unlovable that i am too much or never enough<br>will there ever be a day i don’t fall off the edge by myself and find no hands waiting<br>when needing someone doesn’t feel like a ssin<br>will there ever be a day when i just get to live<br>when joy feels safe<br>when love is quiet but constant<br>when someone catches me and for once—<br>and just once they do</p>
+    </template>
+    <template id="read-poem-people" data-title="WHAT ABOUT THE PEOPLE" data-kind="POEM “ poem-02.txt">
+<p class="verse">what about the people<br>that don&#x27;t fit in anywhere<br>so what are we then<br>are we just that one single sock<br>that doesn&#x27;t have a pair or<br>maybe a half used ketchup packet<br>no one really wants<br>but no one throws away<br>people keep saying<br>it&#x27;s not that bad<br>but isn&#x27;t it normal<br>to feel at home<br>not every day maybe<br>but at least once in a while<br>it&#x27;s been 18 years<br>why haven&#x27;t we found it yet<br>shouldn&#x27;t it be easy to find a<br>home not just a house<br>I thought everyone<br>was born with that privilege<br>to belong somewhere but<br>maybe we weren&#x27;t<br>maybe we&#x27;re just nomads<br>trying to convince ourselves<br>that wandering is enough</p>
+    </template>
+    <template id="read-poem-hall" data-title="THE HALL OF SILENCE" data-kind="POEM “ poem-03.txt">
+<p class="verse">A tiny soul takes her first leap<br>barefoot into the , oblivion of passing time</p>
+<p class="verse">Behind her the motionless world . glows dimly<br>A will of painter&#x27;s and a cross of light<br>Centuries of art and the sole of the artist<br>remain hidden behind her half awed and unknown gaze</p>
+<p class="verse">she will eventually fade , just like us<br>just like moments do<br>But this frame will never die<br>A innocent beginning of a child<br>which proves<br>The heart of art is as fleeting as life itself</p>
+    </template>
+    <template id="read-poem-ocean" data-title="IF DEATH FEELS LIKE HOME" data-kind="POEM “ poem-04.txt">
+<p class="verse">If death feels like home, I&#x27;d run to it with open arms - but these days, it&#x27;s your shadow I chase,<br>even though you&#x27;ve never asked me to.<br>Why does loving you scare me so much?<br>I thought it was supposed to be simple<br>Yet every glance feels like a secret I can&#x27;t afford to speak aloud.<br>They say, I would cross oceans for you.<br>But you are the ocean - vast, untouchable,<br>and I am already drowning quietly in you</p>
+    </template>
     </section>
 
 
@@ -705,7 +904,7 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
       <div class="section-heading"><div><p class="eyebrow">07 — THE HUMAN BEHIND THE FROG</p><h2>ABOUT THE HUMAN<span class="heading-dot">.</span></h2></div><p>kerg says this part is legally required.</p></div>
       <div class="about-human-grid">
         <article class="about-human-card"><div class="about-human-avatar"><img src="photos/about-dhavanithi.jpg" alt="Dhavanithi holding a camera on a gimbal" width="725" height="947" loading="lazy"></div><h3>THIS IS DHAVANITHI ✿</h3><p>A Visual Communication student who likes collecting moments, noticing little details, and turning ideas into stories.</p><div class="about-tags"><span>PHOTOGRAPHY</span><span>VIDEO</span><span>DESIGN</span><span>STORYTELLING</span></div></article>
-        <article class="about-human-card"><p class="eyebrow">A NOTE FROM THE HUMAN</p><h3>WHAT I MAKE, AND WHY</h3><p>Somewhere between photography, videography, design, stop motion, and writing, I keep finding new ways to tell stories. This little corner of the internet is where my finished work, experiments, unfinished ideas, and creative detours live.</p><p><strong>kerg'S REVIEW:</strong> “she makes the art. i provide emotional support. by emotional support, i mean i sit here and complain.”</p><div class="kerg-intro-actions"><button type="button" id="askkergAboutHuman">ASK kerg ABOUT ME</button><a class="pixel-button secondary" href="#home">BACK TO kerg ↑</a></div><p id="aboutkergReply" aria-live="polite"></p><small>Edit this section in the HTML to add favourite films, interests, or contact links.</small></article>
+        <article class="about-human-card"><p class="eyebrow">A NOTE FROM THE HUMAN</p><h3>WHAT I MAKE, AND WHY</h3><p>Somewhere between photography, videography, design, stop motion, and writing, I keep finding new ways to tell stories. This little corner of the internet is where my finished work, experiments, unfinished ideas, and creative detours live.</p><p><strong>kerg'S REVIEW:</strong> “she makes the art. i provide emotional support. by emotional support, i mean i sit here and complain.”</p><div class="kerg-intro-actions"><button type="button" id="askkergAboutHuman">ASK kerg ABOUT ME</button><a class="pixel-button secondary" href="#home">BACK TO kerg ↑</a></div><p id="aboutkergReply" aria-live="polite"></p><div class="find-me"><p class="eyebrow">FIND ME ONLINE</p><div class="kerg-intro-actions"><a class="pixel-button primary" href="https://www.instagram.com/dhava__o_o__/" target="_blank" rel="noopener">INSTAGRAM @dhava__o_o__ ↗</a><a class="pixel-button secondary" href="https://open.spotify.com/user/31fuwlvopognwrzhud4abqob6rtq" target="_blank" rel="noopener">♫ MY SPOTIFY ↗</a></div></div></article>
       </div>
     </section>
 
@@ -747,6 +946,18 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
     <button type="button" class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
     <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous photo">◀</button>
     <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next photo">▶</button>
+  </div>
+  <div class="reader-backdrop" id="readerBackdrop" hidden>
+    <article class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <button type="button" class="note-close" id="readerClose" aria-label="Close">✕</button>
+      <p class="eyebrow" id="readerKind"></p>
+      <h3 id="readerTitle"></h3>
+      <div class="reader-body" id="readerBody"></div>
+    </article>
+  </div>
+  <div class="music-player" id="musicPlayer" aria-hidden="true">
+    <div class="music-player-bar"><span>♫ NOW PLAYING · kerg's pick</span><button type="button" id="musicHide" aria-label="Hide player">_</button></div>
+    <div id="spotifyEmbed"><a class="music-fallback" href="https://open.spotify.com/track/7cgwbjiVtsfFSYYsrpOsPI" target="_blank" rel="noopener">If I Was Abducted By Aliens — Dirty Nice ↗</a></div>
   </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="random-pop" id="randomPop" role="dialog" aria-modal="true" aria-labelledby="randomPopTitle"><p class="eyebrow">POND RANDOMIZER.EXE</p><h3 id="randomPopTitle">A VERY IMPORTANT SURPRISE</h3><p id="randomPopText">kerg is thinking...</p><button type="button" class="random-pop-close" id="randomPopClose">OKAY, RIBBIT.</button></div>
@@ -925,15 +1136,39 @@ document.querySelectorAll("a, button").forEach(element => {
   element.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
 });
 
-// The sound button stays optional; no audio starts without a click.
+// Background music: "If I Was Abducted By Aliens" by Dirty Nice, through Spotify's embedded player.
+// Browsers never let a page start sound on its own, so it begins when the visitor presses SOUND.
 const soundToggle = document.getElementById("soundToggle");
-soundToggle.addEventListener("click", () => {
-  const on = soundToggle.getAttribute("aria-pressed") !== "true";
+const musicPlayer = document.getElementById("musicPlayer");
+let musicController = null;
+let musicOn = false;
+function setMusic(on, fromPlayer) {
+  musicOn = on;
   soundToggle.setAttribute("aria-pressed", String(on));
-  soundToggle.textContent = on ? "♫ SOUND: ON-ish" : "♫ SOUND: OFF";
-  say(on ? "sound toggle is on, but add your own audio track in script.js if you want actual sound." : "quiet mode. very peaceful. very frog.");
-  showToast(on ? "Sound toggle switched on. Add your own audio file to enable music." : "Sound toggle switched off.");
+  soundToggle.textContent = on ? "♫ SOUND: ON" : "♫ SOUND: OFF";
+  musicPlayer.classList.toggle("open", on);
+  musicPlayer.setAttribute("aria-hidden", String(!on));
+  if (fromPlayer || !musicController) return;
+  if (on) musicController.play(); else musicController.pause();
+}
+window.onSpotifyIframeApiReady = IFrameAPI => {
+  const holder = document.getElementById("spotifyEmbed");
+  holder.innerHTML = "<div></div>";
+  IFrameAPI.createController(holder.firstChild, { uri: "spotify:track:7cgwbjiVtsfFSYYsrpOsPI", width: "100%", height: 80 }, controller => {
+    musicController = controller;
+    controller.addListener("playback_update", event => {
+      const playing = !event.data.isPaused;
+      if (playing !== musicOn && musicPlayer.classList.contains("open")) setMusic(playing, true);
+    });
+    if (musicOn) controller.play();
+  });
+};
+soundToggle.addEventListener("click", () => {
+  const on = !musicOn;
+  setMusic(on);
+  say(on ? "now playing: if i was abducted by aliens. honestly? i'd go." : "quiet mode. very peaceful. very frog.");
 });
+document.getElementById("musicHide").addEventListener("click", () => setMusic(false));
 
 // Keyboard-friendly navigation: escape brings the guide back to its home position.
 document.addEventListener("keydown", event => {
@@ -1410,15 +1645,15 @@ noteForm.addEventListener("submit", async e => {
   layout();
   window.addEventListener('resize', layout);
   const reactions = ['ooh, this one is my favourite.', 'i was there too. emotionally.', 'look at that light. ribbit.', 'the human did good here.'];
-  let index = 0, opener = null, touchX = null;
+  let index = 0, opener = null, touchX = null, group = buttons;
 
   function show(i) {
-    index = (i + buttons.length) % buttons.length;
-    const source = buttons[index].querySelector('img');
+    index = (i + group.length) % group.length;
+    const source = group[index].querySelector('img');
     img.src = source.src;
     img.alt = source.alt;
-    caption.textContent = buttons[index].dataset.caption || '';
-    count.textContent = `${index + 1} / ${buttons.length}`;
+    caption.textContent = group[index].dataset.caption || '';
+    count.textContent = `${index + 1} / ${group.length}`;
   }
   function open(i) {
     opener = document.activeElement;
@@ -1433,7 +1668,11 @@ noteForm.addEventListener("submit", async e => {
     document.body.classList.remove('lightbox-open');
     opener?.focus();
   }
-  buttons.forEach((button, i) => button.addEventListener('click', () => open(i)));
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const section = button.closest('section');
+    group = buttons.filter(b => b.closest('section') === section);
+    open(group.indexOf(button));
+  }));
   document.getElementById('lightboxClose').addEventListener('click', close);
   document.getElementById('lightboxPrev').addEventListener('click', () => show(index - 1));
   document.getElementById('lightboxNext').addEventListener('click', () => show(index + 1));
@@ -1474,5 +1713,37 @@ document.querySelectorAll('.yt-poster').forEach(poster => {
 });
 </script>
 
+<script>
+/* Blog + poem reader: opens the full text in a pop-up page. */
+(() => {
+  const backdrop = document.getElementById('readerBackdrop');
+  const body = document.getElementById('readerBody');
+  let opener = null;
+  function open(id) {
+    const source = document.getElementById(`read-${id}`);
+    if (!source) return;
+    opener = document.activeElement;
+    document.getElementById('readerKind').textContent = source.dataset.kind;
+    document.getElementById('readerTitle').textContent = source.dataset.title;
+    body.replaceChildren(source.content.cloneNode(true));
+    backdrop.hidden = false;
+    backdrop.scrollTop = 0;
+    document.body.classList.add('lightbox-open');
+    document.getElementById('readerClose').focus();
+    if (typeof say === 'function') say('shh. the human is being deep. i will hold your snacks.');
+  }
+  function close() {
+    backdrop.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    opener?.focus();
+  }
+  document.querySelectorAll('[data-read]').forEach(button => button.addEventListener('click', () => open(button.dataset.read)));
+  document.getElementById('readerClose').addEventListener('click', close);
+  backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !backdrop.hidden) close(); });
+})();
+</script>
+
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
