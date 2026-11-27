@@ -448,6 +448,41 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
 .photo-grid.is-masonry { columns: auto; display: flex; align-items: flex-start; gap: 20px; }
 .masonry-col { flex: 1; min-width: 0; }
 @media (max-width: 760px) { .photo-grid.is-masonry { gap: 12px; } }
+
+/* ===== Videography + stop motion: YouTube and Instagram embeds ===== */
+.video-group-title { font: 11px/1.8 var(--pixel); margin: 10px 0 18px; display: flex; align-items: center; gap: 10px; }
+.video-group-title span { display: inline-grid; place-items: center; width: 28px; height: 28px; background: var(--lime); border: var(--line); font-size: 11px; }
+.video-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; margin-bottom: 50px; }
+.video-wall:last-child { margin-bottom: 0; }
+.video-wall-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.video-card { min-width: 0; }
+.video-card-wide { grid-column: span 2; }
+.video-card-half { grid-column: span 1; }
+.yt-poster, .yt-frame, .reel-frame { display: block; width: 100%; border: var(--line); box-shadow: 6px 6px 0 var(--ink); background: var(--ink); }
+.yt-poster, .yt-frame { aspect-ratio: 16 / 9; }
+.yt-poster { position: relative; padding: 0; overflow: hidden; }
+.yt-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+.yt-poster .play-button { position: absolute; left: calc(50% - 32px); top: calc(50% - 32px); box-shadow: 3px 3px 0 var(--ink); }
+.yt-poster:hover img { transform: scale(1.04); }
+.yt-poster:hover .play-button { transform: scale(1.15) rotate(8deg); }
+.yt-frame { height: auto; }
+.reel-frame { max-width: 420px; margin: 0 auto; overflow: hidden; background: white; }
+.reel-frame iframe { display: block; width: 100%; height: 640px; border: 0; }
+.video-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 14px; font: 9px var(--mono); }
+.video-card-reel .video-meta { max-width: 420px; margin: 0 auto; }
+.video-meta a { color: inherit; font: 8px var(--pixel); text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+.video-tag { display: inline-block; padding: 6px 9px; border: var(--line); font: 8px var(--pixel); box-shadow: 2px 2px 0 var(--ink); }
+.tag-edited { background: var(--pink); }
+.tag-shot { background: var(--blue); }
+.tag-stop { background: var(--lime); }
+@media (max-width: 900px) {
+  .video-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .video-wall, .video-wall-two { grid-template-columns: 1fr; gap: 28px; }
+  .video-card-wide, .video-card-half { grid-column: auto; }
+  .reel-frame iframe { height: 600px; }
+}
 </style>
 </head>
 <body>
@@ -579,18 +614,54 @@ body.lightbox-open, body.lightbox-open button { cursor: auto; }
     </section>
 
     <section class="work-section section" id="videography">
-      <div class="section-heading"><div><p class="eyebrow">02 — MOVING PICTURES</p><h2>VIDEOGRAPHY<span class="heading-dot">.</span></h2></div><p>Stories that needed more than one frame.</p></div>
-      <div class="video-grid">
-        <button class="video-placeholder" data-video="A video project goes here. Replace this card with your own embed or video link."><span class="play-button">▶</span><span>VIDEO PROJECT 01</span><small>CLICK TO MEET THE PLACEHOLDER</small></button>
-        <button class="video-placeholder video-alt" data-video="Your second video project will live here."><span class="play-button">▶</span><span>VIDEO PROJECT 02</span><small>COMING SOON-ish</small></button>
+      <div class="section-heading"><div><p class="eyebrow">02 — MOVING PICTURES</p><h2>VIDEOGRAPHY<span class="heading-dot">.</span></h2></div><p>Stories that needed more than one frame. Some i cut together, some i caught on camera.</p></div>
+      <h3 class="video-group-title"><span>✂</span> EDITED BY ME</h3>
+      <div class="video-wall">
+        <article class="video-card video-card-wide">
+          <button type="button" class="yt-poster" data-yt="p0ociRexsYM" aria-label="Play edited video"><img src="https://i.ytimg.com/vi/p0ociRexsYM/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-edited">✂ EDITED</span><a href="https://youtu.be/p0ociRexsYM" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
+        <article class="video-card video-card-reel">
+          <div class="reel-frame"><iframe src="https://www.instagram.com/reel/DZR1mQfTKve/embed/" title="Instagram reel" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+          <div class="video-meta"><span class="video-tag tag-edited">✂ EDITED</span><a href="https://www.instagram.com/reel/DZR1mQfTKve/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
+        </article>
+      </div>
+      <h3 class="video-group-title"><span>●</span> SHOT BY ME</h3>
+      <div class="video-wall">
+        <article class="video-card video-card-reel">
+          <div class="reel-frame"><iframe src="https://www.instagram.com/reel/DeuB1FrTUnX/embed/" title="Instagram reel" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+          <div class="video-meta"><span class="video-tag tag-shot">● SHOT</span><a href="https://www.instagram.com/reel/DeuB1FrTUnX/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
+        </article>
+        <article class="video-card video-card-reel">
+          <div class="reel-frame"><iframe src="https://www.instagram.com/reel/DdVHbFksGZi/embed/" title="Instagram reel" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+          <div class="video-meta"><span class="video-tag tag-shot">● SHOT</span><a href="https://www.instagram.com/reel/DdVHbFksGZi/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
+        </article>
+        <article class="video-card video-card-reel">
+          <div class="reel-frame"><iframe src="https://www.instagram.com/reel/DU0XXBvk0Pm/embed/" title="Instagram reel" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+          <div class="video-meta"><span class="video-tag tag-shot">● SHOT</span><a href="https://www.instagram.com/reel/DU0XXBvk0Pm/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
+        </article>
+        <article class="video-card video-card-wide">
+          <button type="button" class="yt-poster" data-yt="Oe1CVUB-1ko" aria-label="Play shot video"><img src="https://i.ytimg.com/vi/Oe1CVUB-1ko/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-shot">● SHOT</span><a href="https://youtu.be/Oe1CVUB-1ko" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
+        <article class="video-card video-card-reel">
+          <div class="reel-frame"><iframe src="https://www.instagram.com/reel/DbdR5M8vb8Q/embed/" title="Instagram reel" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+          <div class="video-meta"><span class="video-tag tag-shot">● SHOT</span><a href="https://www.instagram.com/reel/DbdR5M8vb8Q/" target="_blank" rel="noopener">OPEN ON INSTAGRAM ↗</a></div>
+        </article>
       </div>
     </section>
 
     <section class="work-section section" id="stopmotion">
       <div class="section-heading"><div><p class="eyebrow">03 — FRAME BY FRAME</p><h2>STOP MOTION<span class="heading-dot">.</span></h2></div><p>Small movements. Weirdly large amounts of patience.</p></div>
-      <div class="stopmotion-board">
-        <div class="frame frame-one">✿</div><div class="frame frame-two">✿</div><div class="frame frame-three">✿</div><div class="frame frame-four">✿</div>
-        <div class="board-label">YOUR STOP-MOTION FILM STRIP <span>▰ ▰ ▰ ▰</span></div>
+      <div class="video-wall video-wall-two">
+        <article class="video-card video-card-wide video-card-half">
+          <button type="button" class="yt-poster" data-yt="nhCVz11-mAY" aria-label="Play stop motion film 1 video"><img src="https://i.ytimg.com/vi/nhCVz11-mAY/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-stop">◫ STOP MOTION</span><a href="https://youtu.be/nhCVz11-mAY" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
+        <article class="video-card video-card-wide video-card-half">
+          <button type="button" class="yt-poster" data-yt="PKhLwrQnrVI" aria-label="Play stop motion film 2 video"><img src="https://i.ytimg.com/vi/PKhLwrQnrVI/hqdefault.jpg" alt="" loading="lazy"><span class="play-button">▶</span></button>
+          <div class="video-meta"><span class="video-tag tag-stop">◫ STOP MOTION</span><a href="https://youtu.be/PKhLwrQnrVI" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a></div>
+        </article>
       </div>
     </section>
 
@@ -1381,6 +1452,26 @@ noteForm.addEventListener("submit", async e => {
     touchX = null;
   });
 })();
+</script>
+
+<script>
+/* YouTube cards: show the thumbnail first, load the player only when someone presses play. */
+document.querySelectorAll('.yt-poster').forEach(poster => {
+  poster.addEventListener('click', () => {
+    const id = poster.dataset.yt;
+    /* YouTube refuses to play inside a page opened straight from a file, so open it on YouTube instead. */
+    if (location.protocol === 'file:') { window.open(`https://youtu.be/${id}`, '_blank', 'noopener'); return; }
+    const frame = document.createElement('iframe');
+    frame.className = 'yt-frame';
+    frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    frame.title = 'YouTube video';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    poster.replaceWith(frame);
+    if (typeof say === 'function') say('popcorn ready. frogs love a premiere.');
+  });
+});
 </script>
 
 </body>
